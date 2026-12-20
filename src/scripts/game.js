@@ -43,7 +43,6 @@ function narrate(scene, passage = "narration") {
   const suffix = scene.id === "cabin" && passage === "unlockedNarration" ? ":route" : passageSuffixes[passage];
   const passageId = scene.id + (suffix ?? "") + revision;
   const completed = getProgress().visited.includes(passageId);
-  next.disabled = true;
   announcement.textContent = paragraphs.join("\n\n");
 
   // The invisible suffix keeps the final line breaks while the ink appears.
@@ -63,7 +62,6 @@ function narrate(scene, passage = "narration") {
     if (!completed) {
       saveProgress(current => ({ visited: [...new Set([...current.visited, passageId])] }));
     }
-    next.disabled = next.hidden;
     if (document.activeElement === finish) {
       const object = stage.lastElementChild.querySelector(".last-parcel, button:not([hidden])");
       (object ?? (next.hidden ? previous : next)).focus({ preventScroll: true });
@@ -173,13 +171,13 @@ async function showScene(target, restoreLetter = false) {
       object = prepareCabin(frame, image, navigation, () => {
         next.hidden = false;
         narrate(scene, "unlockedNarration");
-        (finish.hidden ? next : finish).focus({ preventScroll: true });
+        next.focus({ preventScroll: true });
       });
     } else if (scene.id === "gate") {
       object = await prepareGate(frame, image, following, () => {
         next.hidden = false;
         narrate(scene, "solvedNarration");
-        (finish.hidden ? next : finish).focus({ preventScroll: true });
+        next.focus({ preventScroll: true });
       });
     } else if (scene.id === "bottle" || scene.id === "mountain") {
       object = addIslandObject(frame, image, scene);

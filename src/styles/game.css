@@ -240,11 +240,6 @@ nav {
   text-align: center;
 }
 
-#next:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
 #next-label {
   overflow-wrap: anywhere;
 }

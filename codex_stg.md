@@ -75,7 +75,7 @@ Keep the girl, sunset, distant islands, and gentle voyage animation. Start direc
 >
 > Good luck, hehe.
 
-**Find the island** opens the cabin once the invitation is fully displayed.
+**Find the island** opens the cabin at any point during the invitation.
 
 ### 2 · The voyager’s cabin
 
@@ -93,7 +93,7 @@ Success reveals a dotted course on the chart and types the personal message in p
 >
 > My favourite place in the whole world is wherever you are.
 
-**Set sail** becomes available once the message finishes. Save the hint count and an identifier derived from the destination and radius. Recheck the route on resume before allowing later scenes. Existing gate and gift unlocks survive this check.
+**Set sail** becomes available as soon as the route is solved. Save the hint count and an identifier derived from the destination and radius. Recheck the route on resume before allowing later scenes. Existing gate and gift unlocks survive this check.
 
 ### 3 · Island arrival
 
@@ -105,7 +105,7 @@ Use `03-island-landing.webp`. Frame the girl, rowboat, pier, and mountain to fit
 >
 > Find it. It’ll tell you what to do next.
 
-**Search the beach** opens the beach once the message finishes. **Previous** returns to the solved cabin.
+**Search the beach** is available on arrival. **Previous** returns to the solved cabin.
 
 ### 4 · Beach
 
@@ -128,7 +128,7 @@ Stay on the beach while the next instruction types.
 
 > Head towards the mountain and look for a cave.
 
-Enable **Go to the mountain** when the instruction finishes. Introduce the star in the mountain scene.
+Enable **Go to the mountain** when she folds the letter. Introduce the star in the mountain scene.
 
 ### 5 · Mountain
 
@@ -175,7 +175,7 @@ The last parcel opens a matching birthday note with the opening ship illustratio
 
 - Keep serif passages over restrained local shading, with shared colors and clear action controls. Omit scene headings from the player.
 - Keep continuous typing, punctuation pauses, reserved text space, tap-to-finish, screen-reader announcements, and immediate completed passages on return or reduced motion.
-- Previous stays available during typing. Next and the right arrow wait for both text completion and required scene interaction. Dialogs own keyboard input and focus. Prevent double advances and cancel abandoned animation or typing.
+- Previous stays available during typing. Next and the right arrow are available during typing once any required scene interaction is complete. Dialogs own keyboard input and focus. Prevent double advances and cancel abandoned animation or typing.
 - Decode upcoming art and retain the current frame until it is ready. Reuse restrained crossfades and still cuts for reduced motion. Remove storm-specific timings.
 - Align art and hotspots in the same coordinate system. Test portrait, landscape, narrow widths, and short viewports. Use at least 44 by 44 CSS pixel touch targets and visible focus.
 - Save challenge progress through `progress.js`, scoped to the current site path with in-memory fallback. Track island completion, letter state and position, mountain approach, gate unlock, and gift collection separately.
@@ -186,13 +186,13 @@ The last parcel opens a matching birthday note with the opening ship illustratio
 
 ### Phase 1 · Ship and shared changes
 
-**Scene 1.** Open on the existing sunset ship and gentle water movement. Type the invitation in the creator’s voice. Once it finishes, enable **Find the island**. Keep tap-to-finish, immediate display on revisits, and the existing reduced-motion behavior.
+**Scene 1.** Open on the existing sunset ship and gentle water movement. Type the invitation in the creator’s voice. Keep **Find the island** available throughout the invitation. Keep tap-to-finish, immediate display on revisits, and the existing reduced-motion behavior.
 
 **Shared work.** Remove the fictional storyline across the game in one pass. Replace narrative passages, the fictional letter, the after-letter text, and the oars inscription with short functional drafts where needed. Preserve the letter’s mountain instruction. Keep usable instructions already in place. Finalize each later scene’s copy, layout, interactions, and feedback during its own phase.
 
 Remove the playable storm, its runtime weather effects, framing, and transition timing. Preserve original artwork and retained scene IDs. Reuse the shared forward control with an optional label from each scene in `story.json` and **Next** as the fallback. Preserve **Previous**, the arrow keys, and scenes that require object interactions instead of a forward button.
 
-**Deliverable.** A playable opening with a direct invitation and no fictional narration anywhere in the preview. The Phase 1 preview used a temporary direct link to the landing. Phase 2 added the cabin. Verify the opening on a fresh visit, disabled navigation during typing, long labels on phones, returning to the ship, recovery of an old storm save, and the existing beach-to-cave path.
+**Deliverable.** A playable opening with a direct invitation and no fictional narration anywhere in the preview. The Phase 1 preview used a temporary direct link to the landing. Phase 2 added the cabin. Verify the opening on a fresh visit, navigation during typing, long labels on phones, returning to the ship, recovery of an old storm save, and the existing beach-to-cave path.
 
 **Verified in Chrome.** Desktop and 320 px phone layouts, keyboard and touch navigation, reduced motion, continued progress from old saves, reset, letter reopening, the Sudoku, and the gift reveal. The playthrough used a repository subpath. Edited messages use `passageRevision` so completion saved for the old text does not carry over.
 

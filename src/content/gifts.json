@@ -48,16 +48,6 @@
       },
       "message": "You pick the outfits, I’ll carry the bags. Go shopping with this Visa, babe. I want a little fashion show afterwards ❤️",
       "options": []
-    },
-    {
-      "id": "wardrobe",
-      "title": "Change Your Wardrobe",
-      "image": {
-        "src": "assets/gifts/visa.png",
-        "alt": "A blue $500 Visa card for your shopping trip."
-      },
-      "message": "You pick the outfits, I’ll carry the bags. Go shopping with this Visa, babe. I want a little fashion show afterwards ❤️",
-      "options": []
     }
   ],
   "finalGift": {
