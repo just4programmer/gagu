@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80">
+  <defs>
+    <radialGradient id="husk" cx=".14" cy=".23" r=".85">
+      <stop stop-color="#f4b854"/>
+      <stop offset=".36" stop-color="#ac5822"/>
+      <stop offset=".75" stop-color="#61311a"/>
+      <stop offset=".94" stop-color="#381e16"/>
+      <stop offset="1" stop-color="#663618"/>
+    </radialGradient>
+  </defs>
+  <path fill="#65291c" opacity=".4" d="M17 63Q39 53 76 57L97 63L93 66L99 67Q62 77 29 71Z"/>
+  <g transform="rotate(18 44 40)">
+    <path fill="url(#husk)" d="M8 36Q7 22 25 10L29 11Q48 1 67 15L70 14L69 17Q84 29 79 46L81 48L77 49Q66 78 32 71L30 73L29 70Q6 64 8 36Z"/>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#31130a" opacity=".6" stroke-width="2" d="M18 43Q20 67 45 71M25 32Q53 7 71 21M27 40Q62 25 80 41M23 46Q48 64 75 52M31 39L49 34M15 30L23 18"/>
+      <path stroke="#f6ae54" opacity=".6" d="M28 29Q54 6 72 22M24 38Q52 20 70 28M30 44Q59 42 75 46M20 47Q34 68 58 66M18 54L26 64M37 17L55 10M74 31L80 35"/>
+      <path stroke="#ffdc79" stroke-width="2" d="M9 35Q11 17 33 10M20 25L32 16M24 33L34 25M13 43L15 49"/>
+    </g>
+    <path fill="#441c0c" d="M14 36q1-9 6-5q2 7-6 5M23 35q3-7 8-3q-1 8-8 3M19 44q-3-6 3-6q6 3-3 6"/>
+  </g>
+</svg>

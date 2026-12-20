@@ -13,7 +13,7 @@ function validPoint(latitude, longitude) {
 }
 
 export async function loadNavigation() {
-  const response = await fetch(new URL("../content/navigation.json", import.meta.url));
+  const response = await fetch(new URL("../content/navigation.json", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error("Navigation request failed: " + response.status);
   const config = await response.json();
   const { latitude, longitude } = config.destination ?? {};

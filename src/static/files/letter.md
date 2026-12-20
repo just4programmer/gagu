@@ -2,7 +2,7 @@
 
 [Your personal letter will go here.]
 
-Now, back to the treasure hunt. See the mountain beyond the beach? Look for the **glowing star** to find the entrance.
+One last thing before you fold this up, babe. There’s a **cave** in that mountain. That’s where you’re headed next.
 
 *Love,*  
 *[Your nickname]*

@@ -1,29 +1,73 @@
 {
   "gifts": [
     {
-      "id": "bookshop-card",
-      "title": "A Bookshop Gift Card",
-      "message": "For an afternoon with nowhere else to be. Take your time in the bookshop, and pick the story you keep thinking about after you’ve put it back on the shelf.",
+      "id": "walmart-card",
+      "title": "Walmart Card",
+      "image": {
+        "src": "assets/gifts/walmart.png",
+        "alt": "A blue $100 Walmart gift card with your name on it."
+      },
+      "message": "For the next time you go in for one thing and come out with a whole cart. This trip’s on me, babe 😂",
+      "options": []
+    },
+    {
+      "id": "amex-card",
+      "title": "Your Amex Card",
+      "image": {
+        "src": "assets/gifts/amex.png",
+        "alt": "A blue American Express Cobalt card with your name on it."
+      },
+      "message": "Look whose name is on the card 👀 I’ve been waiting to show you this one.",
       "options": []
     },
     {
       "id": "purse",
-      "title": "A Purse for the Road",
-      "message": "Something to take on your next adventure. I left a couple of choices tucked into this note so you can pick the one that feels like yours.",
+      "title": "A Purse",
+      "image": {
+        "src": "assets/gifts/parcel.webp",
+        "alt": "A little parcel tied with a red ribbon."
+      },
+      "message": "Well, those new cards needed a home. And I wanted an excuse to get you a cute purse, hehe.",
       "options": [
-        { "label": "Chestnut leather", "url": "https://example.com/?choice=chestnut" },
-        { "label": "Black with a gold clasp", "url": "https://example.com/?choice=black" }
+        {
+          "label": "Chestnut leather",
+          "url": "https://example.com/?choice=chestnut"
+        },
+        {
+          "label": "Black with a gold clasp",
+          "url": "https://example.com/?choice=black"
+        }
       ]
     },
     {
-      "id": "cafe-card",
-      "title": "Coffee and Something Sweet",
-      "message": "For the next time you find a quiet table by a window. Order the thing you came for, and something sweet for the walk home.",
+      "id": "wardrobe",
+      "title": "Change Your Wardrobe",
+      "image": {
+        "src": "assets/gifts/visa.png",
+        "alt": "A blue $500 Visa card for your shopping trip."
+      },
+      "message": "You pick the outfits, I’ll carry the bags. Go shopping with this Visa, babe. I want a little fashion show afterwards ❤️",
+      "options": []
+    },
+    {
+      "id": "wardrobe",
+      "title": "Change Your Wardrobe",
+      "image": {
+        "src": "assets/gifts/visa.png",
+        "alt": "A blue $500 Visa card for your shopping trip."
+      },
+      "message": "You pick the outfits, I’ll carry the bags. Go shopping with this Visa, babe. I want a little fashion show afterwards ❤️",
       "options": []
     }
   ],
   "finalGift": {
-    "label": "Open the last gift",
+    "title": "Happy Birthday, Babe ❤️",
+    "image": {
+      "src": "assets/scenes/01-ship.webp",
+      "alt": "Back where the hunt began, watching the sunset from the ship."
+    },
+    "message": "Remember what I told you about my favourite place? I wish I could be right there with you when you open this. I love you, babe.",
+    "label": "Open your surprise",
     "url": "https://example.com/"
   }
 }

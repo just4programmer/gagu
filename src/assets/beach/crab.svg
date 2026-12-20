@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 70">
+  <defs>
+    <radialGradient id="coral" cx=".3" cy=".14" r=".88">
+      <stop stop-color="#ffcd72"/>
+      <stop offset=".36" stop-color="#ee5820"/>
+      <stop offset=".72" stop-color="#be3215"/>
+      <stop offset="1" stop-color="#721d11"/>
+    </radialGradient>
+    <g id="side">
+      <path fill="#b33214" stroke="#75200d" d="M41 37L21 30L13 47L23 36L35 43L17 41L8 59L20 47L39 49L25 52L21 65L30 56L48 51Z"/>
+      <path fill="url(#coral)" d="M39 39L20 34Q-1 34 7 9L16 22L23 8Q32 21 24 28L43 33Z"/>
+      <path fill="none" stroke="#ffb454" stroke-width="2" d="M9 16L14 24M18 27L23 15M20 44L32 45M28 54L37 51"/>
+      <path stroke="#8a230b" stroke-width="5" d="M45 32L42 20"/>
+      <circle cx="42" cy="20" r="5" fill="#301612"/>
+      <circle cx="40" cy="18" r="1.8" fill="#ffecb8"/>
+    </g>
+  </defs>
+  <ellipse fill="#651819" opacity=".42" cx="65" cy="55" rx="46" ry="7"/>
+  <use href="#side"/>
+  <use href="#side" transform="translate(112 0) scale(-1 1)"/>
+  <path fill="url(#coral)" stroke="#8c240d" d="M29 35Q34 23 56 26Q80 23 84 37L81 38L83 41Q79 55 56 56Q32 55 29 40L32 39Z"/>
+  <path d="M35 34Q39 28 50 29M52 30L57 29M41 48Q54 54 68 48" fill="none" stroke="#ffca75" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

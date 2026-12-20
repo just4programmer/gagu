@@ -1,7 +1,7 @@
 import { resetId, saveProgress } from "./progress.js";
 
 const site = new URL("../", import.meta.url);
-const parcelArt = new URL("assets/gifts/parcel.webp", site);
+const parcelArt = new URL("assets/gifts/parcel.webp", site).href;
 const anchors = [
   [20, 46.4], [87, 43.4], [20, 33.7], [87, 32.1],
   [20, 58.2], [87, 53.9], [29.5, 64.5], [77.5, 66.1]
@@ -13,6 +13,12 @@ const count = document.getElementById("collection-count");
 const collected = document.getElementById("collected");
 const status = document.getElementById("treasure-status");
 const note = document.getElementById("gift-note");
+const finalLink = document.getElementById("final-link");
+const photo = document.getElementById("gift-photo");
+const viewer = document.getElementById("gift-viewer");
+const viewport = document.getElementById("photo-viewport");
+const fullPhoto = document.getElementById("full-photo");
+const sizeButton = document.getElementById("photo-size");
 const shelf = document.getElementById("gift-shelf");
 const wideCollection = matchMedia("(min-width: 64rem)");
 let catalogRequest;
@@ -65,17 +71,22 @@ function validLink(link) {
     && validImage(link.image);
 }
 
+function validNote(gift) {
+  return hasText(gift?.title) && hasText(gift.message);
+}
+
 async function fetchCatalog() {
-  const response = await fetch(new URL("content/gifts.json", site));
+  const response = await fetch(new URL("content/gifts.json", site), { cache: "no-cache" });
   if (!response.ok) throw new Error("Gift catalog request failed");
   const catalog = await response.json();
-  if (!Array.isArray(catalog.gifts) || !catalog.gifts.length || !validLink(catalog.finalGift)) {
+  if (!Array.isArray(catalog.gifts) || !catalog.gifts.length
+    || !validNote(catalog.finalGift) || !validLink(catalog.finalGift)) {
     throw new Error("Missing gifts or final link");
   }
   const ids = new Set();
   for (const gift of catalog.gifts) {
     if (!gift || typeof gift.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(gift.id) || ids.has(gift.id)
-      || !hasText(gift.title) || !hasText(gift.message) || !validImage(gift.image)
+      || !validNote(gift) || !validImage(gift.image)
       || !Array.isArray(gift.options) || !gift.options.every(validLink)) {
       throw new Error("Invalid gift catalog entry");
     }
@@ -95,13 +106,14 @@ function loadCatalog() {
 function parcelImage() {
   const image = new Image();
   image.alt = "";
-  image.src = parcelArt.href;
+  image.src = parcelArt;
   return image;
 }
 
 function giftImage({ src, alt }) {
   const image = new Image();
   image.alt = alt;
+  image.onerror = () => image.remove();
   image.src = new URL(src, site).href;
   return image;
 }
@@ -118,19 +130,19 @@ function parcelButton(gift, onSelect, showTitle = false) {
 }
 
 function showNote(gift, onClose) {
-  const heading = document.getElementById("gift-title");
-  const picture = document.getElementById("gift-image");
   const options = document.getElementById("gift-options");
-  heading.textContent = gift.title;
+  document.getElementById("gift-title").textContent = gift.title;
   document.getElementById("gift-message").textContent = gift.message;
-  picture.hidden = !gift.image;
+  photo.replaceChildren();
   if (gift.image) {
-    picture.src = new URL(gift.image.src, site).href;
-    picture.alt = gift.image.alt;
-  } else {
-    picture.removeAttribute("src");
+    const picture = giftImage(gift.image);
+    picture.id = "gift-image";
+    photo.setAttribute("aria-label", "Enlarge photo. " + picture.alt);
+    photo.append(picture);
   }
-  options.replaceChildren(...gift.options.map(option => {
+
+  const choices = gift.options ?? [];
+  options.replaceChildren(...choices.map(option => {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.href = option.url;
@@ -142,11 +154,55 @@ function showNote(gift, onClose) {
     item.append(link);
     return item;
   }));
-  options.hidden = gift.options.length === 0;
+  options.hidden = !choices.length;
   note.onclose = onClose ?? null;
   note.showModal();
   note.scrollTop = 0;
 }
+
+// Keep the note open while inspecting the original image, so viewing it never collects a gift.
+function setPhotoSize(actual) {
+  viewport.classList.toggle("actual-size", actual);
+  sizeButton.textContent = actual ? "Fit to screen" : "Actual size";
+  viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+  viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+}
+
+photo.onclick = () => {
+  const picture = photo.querySelector("img");
+  if (!picture) return;
+  fullPhoto.src = picture.src;
+  fullPhoto.alt = picture.alt;
+  viewer.showModal();
+  setPhotoSize(false);
+};
+sizeButton.onclick = () => {
+  setPhotoSize(!viewport.classList.contains("actual-size"));
+  viewport.focus({ preventScroll: true });
+};
+document.getElementById("close-photo").onclick = () => viewer.close();
+
+function showFinalNote(gift) {
+  finalLink.textContent = gift.label;
+  finalLink.href = gift.url;
+  finalLink.hidden = false;
+  showNote(gift, () => {
+    finalLink.hidden = true;
+    finalLink.removeAttribute("href");
+  });
+}
+
+// Return to the revealed pedestal when she comes back from the birthday page.
+finalLink.onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  saveProgress({ sceneId: "cave" });
+  try {
+    history.replaceState({ ...history.state, returnToTreasure: true, treasureResetId: resetId }, "");
+  } catch {
+    // Continue to the gift if browser history is unavailable.
+  }
+  note.close();
+};
 
 function closeOnBackdrop(dialog) {
   let start;
@@ -164,6 +220,7 @@ function closeOnBackdrop(dialog) {
 }
 
 closeOnBackdrop(note);
+closeOnBackdrop(viewer);
 closeOnBackdrop(shelf);
 document.getElementById("fold-gift").onclick = () => note.close();
 document.getElementById("leave-shelf").onclick = () => shelf.close();
@@ -254,28 +311,16 @@ export async function prepareTreasure(frame, image, reducedMotion, onReveal) {
   let final;
 
   function showFinal(animate) {
-    const link = document.createElement("a");
-    link.className = "last-parcel";
-    link.href = finalGift.url;
-    link.setAttribute("aria-label", finalGift.label);
+    final = parcelButton(finalGift, () => showFinalNote(finalGift));
+    final.className = "last-parcel";
+    final.removeAttribute("aria-label");
     const label = document.createElement("span");
-    label.textContent = finalGift.label;
-    link.append(parcelImage(), label);
-    putOnShelf(link, 55.7, 49.3);
-    link.onclick = event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      saveProgress({ sceneId: "cave" });
-      try {
-        history.replaceState({ ...history.state, returnToTreasure: true, treasureResetId: resetId }, "");
-      } catch {
-        // Continue to the gift if browser history is unavailable.
-      }
-    };
-    painting.append(link);
-    final = link;
+    label.textContent = "Open the last gift";
+    final.append(label);
+    putOnShelf(final, 55.7, 49.3);
+    painting.append(final);
     frame.classList.add("all-found");
     if (animate) frame.classList.add("reveal-gift");
-    return link;
   }
 
   function collect(gift, source) {
@@ -289,10 +334,6 @@ export async function prepareTreasure(frame, image, reducedMotion, onReveal) {
 
     const total = renderCollection(gifts);
     collection.hidden = false;
-    if (wideCollection.matches && total === 1 && gifts.length > 1) {
-      collected.hidden = false;
-      toggle.setAttribute("aria-expanded", "true");
-    }
     const destination = collected.hidden ? toggle : collected.querySelector('[data-gift="' + gift.id + '"]');
     if (!reducedMotion.matches && origin.width && destination) {
       const sprite = parcelImage();
@@ -302,9 +343,10 @@ export async function prepareTreasure(frame, image, reducedMotion, onReveal) {
     }
 
     if (total === gifts.length) {
-      const link = showFinal(!reducedMotion.matches);
-      centerOn(view, link, !reducedMotion.matches);
-      link.focus({ preventScroll: true });
+      resetCollectionFocus();
+      showFinal(!reducedMotion.matches);
+      centerOn(view, final, !reducedMotion.matches);
+      final.focus({ preventScroll: true });
       status.textContent = gift.title + " collected. The last gift is on the pedestal.";
       onReveal();
     } else {
@@ -370,6 +412,7 @@ export async function prepareTreasure(frame, image, reducedMotion, onReveal) {
     enter() {
       renderCollection(gifts);
       collection.hidden = false;
+      resetCollectionFocus();
       updatePan();
       const first = painting.querySelector(".parcel:not([hidden])");
       if (first) centerOn(view, first);

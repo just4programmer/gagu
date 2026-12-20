@@ -5,9 +5,10 @@
       "artwork": "assets/scenes/01-ship.webp",
       "alt": "A girl stands at the rail of a sailing ship, watching the sun sink behind distant islands. A red ribbon flies from the mast.",
       "nextLabel": "Find the island",
-      "passageRevision": 1,
+      "passageRevision": 2,
       "narration": [
         "Hey Babe ❤️",
+        "Many many happy returns of the day.... Happy Birthday",
         "I've hidden a treasure (your surprise) somewhere on an island.",
         "But first, you'll have to find that island yourself.",
         "Good luck, hehe."
@@ -42,14 +43,25 @@
     {
       "id": "bottle",
       "artwork": "assets/scenes/04-island.webp",
-      "alt": "A weathered pier reaches into turquoise water. A glass bottle lies on the sand beyond the driftwood.",
+      "alt": "Waves wash up beside a wooden pier. Driftwood and little treasures dot the beach.",
       "nextLabel": "Go to the mountain",
-      "passageRevision": 1,
+      "passageRevision": 2,
       "narration": [
-        "Search the sand beyond the pier for your first clue to the treasure."
+        "Alright, babe. Let’s see if you can find my letter 👀"
+      ],
+      "finds": {
+        "shell": "Pretty, right? You can keep it.",
+        "rock": "Yes, babe. That’s a rock 😂",
+        "coconut": "Hungry already?",
+        "crab": "Leave him alone, he’s on vacation 😭"
+      },
+      "hints": [
+        "I had to keep the paper dry somehow…",
+        "Look for a little glass bottle by the driftwood.",
+        "See that little glint? 👀"
       ],
       "afterLetterNarration": [
-        "Head towards the mountain and look for a glowing star."
+        "Head towards the mountain and look for a cave."
       ]
     },
     {
@@ -83,12 +95,12 @@
       "id": "cave",
       "artwork": "assets/scenes/07-treasure-cave.webp",
       "alt": "Sunlight pours through the roof of a cavern onto a stone pedestal between two rows of shelves.",
-      "passageRevision": 1,
+      "passageRevision": 2,
       "narration": [
-        "Search the shelves on both sides of the cave. Open every parcel to uncover the last surprise."
+        "You did it, babe! ❤️ Open the gifts on both sides of the cave to unlock your final surprise."
       ],
       "revealNarration": [
-        "One more thing, babe. Open the last gift for your final surprise."
+        "One last gift, babe. This one’s my favourite ❤️"
       ]
     }
   ]

@@ -48,6 +48,7 @@
   aspect-ratio: 1;
   place-items: center;
   isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
   border-radius: 0.35rem;
 }
 
@@ -147,7 +148,7 @@
 .collection {
   --collection-ink: #ffe7b1;
   position: absolute;
-  inset: max(5.7rem, 10svh) max(var(--gutter), env(safe-area-inset-right)) auto auto;
+  inset: max(3.6vh, env(safe-area-inset-top)) calc(max(var(--gutter), env(safe-area-inset-right)) + 3.75rem) auto auto;
   z-index: 1;
   max-width: min(15rem, 62vw);
   color: var(--collection-ink);
@@ -306,17 +307,207 @@
   outline: none;
 }
 
+#gift-note {
+  width: min(41rem, 94vw);
+}
+
+#gift-note section {
+  gap: clamp(.65rem, 2.6dvh, 1.4rem);
+  padding: clamp(1.35rem, 4dvh, 2.4rem) clamp(1.1rem, 3.5vw, 2.5rem) clamp(1rem, 3dvh, 1.8rem);
+  grid-template-columns: minmax(0, 1fr);
+  text-align: center;
+}
+
+#gift-title {
+  position: relative;
+  font-size: clamp(1.55rem, 5.8vw, 2.12rem);
+  text-wrap: balance;
+}
+
+#gift-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #884822;
+  box-shadow: 0 0 0 3px #f5dca6;
+}
+
+#gift-photo:empty {
+  display: none;
+}
+
+#gift-photo {
+  position: relative;
+  justify-self: center;
+  max-width: 100%;
+  cursor: zoom-in;
+  border-radius: .55rem;
+  box-shadow: 0 5px 10px #602a1240;
+}
+
+#gift-image {
+  display: block;
+  max-width: 100%;
+  max-height: min(42dvh, 23rem);
+  border-radius: inherit;
+}
+
+/* Keep the zoom cue clear of the lettering on the cards. */
+#gift-photo::after {
+  content: "";
+  position: absolute;
+  right: -.45rem;
+  bottom: -.45rem;
+  width: 1.9rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 43% 43%, transparent 5px, var(--ivory) 5.5px 6.5px, transparent 7px),
+    linear-gradient(45deg, transparent 39%, var(--ivory) 41% 59%, transparent 61%) 70% 70% / 7px 7px no-repeat,
+    #261b13;
+}
+
+#gift-viewer {
+  width: max-content;
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+}
+
+#gift-viewer::backdrop {
+  background: #050912ef;
+}
+
+#photo-viewport {
+  max-width: 96vw;
+  max-height: calc(96dvh - 4rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+#photo-viewport:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+#full-photo {
+  display: block;
+  margin-inline: auto;
+  max-width: 96vw;
+  max-height: calc(96dvh - 4rem);
+}
+
+#photo-viewport.actual-size #full-photo {
+  max-width: none;
+  max-height: none;
+}
+
+.photo-controls {
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  padding: .65rem .5rem .45rem;
+}
+
+.photo-controls button {
+  min-height: 44px;
+  padding-inline: 1rem;
+  border: 1px solid var(--gold);
+  color: var(--ivory);
+  background: #281b10;
+}
+
+.photo-controls button:hover {
+  background: #493724;
+}
+
 #gift-message {
+  text-wrap: pretty;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-size: clamp(1.06rem, 2vw, 1.22rem);
   line-height: 1.55;
 }
 
-#gift-image {
-  width: 100%;
-  max-height: 15rem;
-  object-fit: contain;
+#final-link {
+  justify-self: center;
+  box-sizing: border-box;
+  padding: .8rem 1.35rem;
+  min-height: 44px;
+  border: 1px solid #622814;
+  background: #74321f;
+  box-shadow: inset 0 0 0 3px #74321f, inset 0 0 0 4px #d6995d;
+  color: #fff2d1;
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+#final-link:hover {
+  background: #903e20;
+}
+
+#fold-gift {
+  color: #673b21;
+  border-top: 1px solid #a26d3e7f;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #gift-note[open] {
+    animation: unfold-note 320ms ease-out;
+  }
+}
+
+@keyframes unfold-note {
+  from { opacity: 0; transform: translateY(1rem) scale(.96); }
+}
+
+@media (max-height: 38rem) {
+  #gift-note section {
+    gap: .6rem;
+  }
+
+  #gift-image {
+    max-height: 32dvh;
+  }
+
+  #gift-message {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+}
+
+@media (max-height: 32rem) and (orientation: landscape) {
+  #gift-note {
+    width: min(43rem, 94vw);
+  }
+
+  #gift-note section:has(#gift-image) {
+    grid-template-columns: minmax(0, 47%) minmax(0, 1fr);
+    align-items: center;
+    gap: .4rem 1.25rem;
+    padding: 1.1rem 1.5rem;
+  }
+
+  #gift-title {
+    grid-column: 1 / -1;
+    font-size: 1.4rem;
+  }
+
+  #gift-photo {
+    grid-row: 2 / span 3;
+  }
+
+  #gift-image {
+    max-height: 54dvh;
+  }
 }
 
 #gift-options, #shelf-parcels {
@@ -407,9 +598,24 @@ body:has(.treasure-dialog[open]) {
   .scene[data-scene="cave"]::before {
     background: linear-gradient(#100c0777, transparent 16%);
   }
+}
 
+/* Keep the collection clear of both rows of gifts on smaller screens. */
+@media (max-width: 63.999rem), (max-height: 34rem) {
   .collection {
-    inset-block-start: max(4.6rem, 9svh);
+    inset: auto max(var(--gutter), env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom)) auto;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: end;
+    pointer-events: none;
+  }
+
+  #collection-toggle, #collected {
+    pointer-events: auto;
+  }
+
+  #collected {
+    margin: 0 0 .4rem;
   }
 }
 
@@ -422,6 +628,10 @@ body:has(.treasure-dialog[open]) {
     font-size: 0.95rem;
   }
 
+  .collection {
+    bottom: max(.7rem, env(safe-area-inset-bottom));
+  }
+
   #collection-toggle {
     font-size: 0.83rem;
     padding-inline: 0.55rem;
@@ -430,6 +640,10 @@ body:has(.treasure-dialog[open]) {
 
 @media (max-height: 34rem) and (orientation: landscape),
   (max-height: 42rem) and (max-width: 63.999rem) and (orientation: landscape) {
+  .collection {
+    bottom: .625rem;
+  }
+
   .scene[data-scene="cave"] .story {
     display: block;
     flex: none;
@@ -445,7 +659,7 @@ body:has(.treasure-dialog[open]) {
   }
 
   .scene[data-scene="cave"]::before {
-    background: linear-gradient(to top, var(--night) 1%, #0b101bc9 32%, transparent 61%),
+    background: linear-gradient(to top, var(--night) 1%, #0b101bd9 24%, transparent 38%),
       linear-gradient(#100c0777, transparent 17%);
   }
 }

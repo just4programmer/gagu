@@ -8,7 +8,7 @@ const feedback = document.getElementById("feedback");
 const solve = document.getElementById("solve");
 
 async function loadPuzzle() {
-  const response = await fetch(new URL("../content/puzzle.json", import.meta.url));
+  const response = await fetch(new URL("../content/puzzle.json", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error("Puzzle request failed: " + response.status);
   const puzzle = await response.json();
   if (!puzzle.image || !puzzle.alt || !puzzle.instruction || !/^[0-9a-f]{64}$/.test(puzzle.answerHash)) {

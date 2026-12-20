@@ -1,6 +1,7 @@
 import { animateWeather } from "./weather.js";
 import { loadNavigation, prepareCabin } from "./navigation.js";
 import { openLetter } from "./letter.js";
+import { prepareBeach } from "./beach.js";
 import { prepareGate, openGate, hasGateUnlock } from "./gate.js";
 import { prepareTreasure } from "./treasure.js";
 import { getProgress, progressWasReset, resetId, saveProgress } from "./progress.js";
@@ -13,6 +14,7 @@ const finish = document.getElementById("finish");
 const previous = document.getElementById("previous");
 const next = document.getElementById("next");
 const nextLabel = document.getElementById("next-label");
+const beachHint = document.getElementById("beach-hint");
 const solve = document.getElementById("solve");
 const error = document.getElementById("error");
 const retry = document.getElementById("retry");
@@ -110,6 +112,7 @@ function loadArt(scene) {
 let upcoming;
 
 function showMountainClue(scene) {
+  beachHint.hidden = true;
   next.hidden = false;
   narrate(scene, "afterLetterNarration");
 }
@@ -118,34 +121,32 @@ function addIslandObject(frame, image, scene) {
   // Keep the hit area in the same coordinate system as the uncropped painting.
   const painting = document.createElement("div");
   painting.className = "painting";
-  const object = document.createElement("button");
-  object.type = "button";
-  object.className = scene.id;
+  painting.append(image);
+  frame.append(painting);
   if (scene.id === "bottle") {
-    object.setAttribute("aria-label", "Open the letter in the bottle");
-    object.setAttribute("aria-haspopup", "dialog");
-    const bottle = new Image();
-    bottle.alt = "";
-    bottle.src = new URL("../assets/scenes/04b-bottle.webp", import.meta.url).href;
-    object.append(bottle);
-    object.onclick = () => {
+    return prepareBeach(painting, scene, beachHint, bottle => {
       if (changing) return;
       const firstReading = !getProgress().letterRead;
       if (firstReading && !finish.hidden) finish.click();
-      openLetter(object, () => {
-        if (firstReading && !frame.inert) showMountainClue(scene);
+      openLetter(bottle, () => {
+        if (firstReading && !frame.inert) {
+          bottle.classList.remove("glint");
+          showMountainClue(scene);
+        }
       });
-    };
-  } else {
-    object.setAttribute("aria-label", "Follow the glowing star to the hidden entrance");
-    object.onclick = () => {
-      if (changing) return;
-      if (!finish.hidden) finish.click();
-      showScene(index + 1);
-    };
+    });
   }
-  painting.append(image, object);
-  frame.append(painting);
+
+  const object = document.createElement("button");
+  object.type = "button";
+  object.className = scene.id;
+  object.setAttribute("aria-label", "Follow the glowing star to the hidden entrance");
+  object.onclick = () => {
+    if (changing) return;
+    if (!finish.hidden) finish.click();
+    showScene(index + 1);
+  };
+  painting.append(object);
   return object;
 }
 
@@ -224,6 +225,10 @@ async function showScene(target, restoreLetter = false) {
     const progress = getProgress();
     const needsLetter = scene.id === "bottle" && !progress.letterRead;
     const needsMountain = scene.id === "mountain" && !progress.mountainVisited;
+    beachHint.hidden = !needsLetter;
+    if (!needsLetter) {
+      beachHint.onclick = beachHint.onblur = beachHint.onkeydown = null;
+    }
     solve.hidden = !locked;
     nextLabel.textContent = scene.nextLabel?.trim() || "Next";
     next.toggleAttribute("data-contextual-label", Boolean(scene.nextLabel?.trim()));
@@ -283,7 +288,7 @@ function reportFailure(cause, tryAgain) {
 async function start() {
   error.hidden = true;
   try {
-    const response = await fetch(new URL("../content/story.json", import.meta.url));
+    const response = await fetch(new URL("../content/story.json", import.meta.url), { cache: "no-cache" });
     if (!response.ok) throw new Error("Story request failed: " + response.status);
     const data = await response.json();
     if (!data.scenes?.length) throw new Error("Missing story scenes");
@@ -293,7 +298,8 @@ async function start() {
       if (!scene.id || !scene.artwork || !validPassage(scene.narration)
         || (scene.nextLabel != null && typeof scene.nextLabel !== "string")
         || (scene.passageRevision != null && (!Number.isInteger(scene.passageRevision) || scene.passageRevision < 1))
-        || (scene.id === "bottle" && !validPassage(scene.afterLetterNarration))
+        || (scene.id === "bottle" && (!validPassage(scene.afterLetterNarration)
+          || !validPassage(scene.hints) || !validPassage(Object.values(scene.finds ?? {}))))
         || (scene.id === "cabin" && !validPassage(scene.unlockedNarration))
         || (scene.id === "gate" && (!validPassage(scene.solvedNarration) || !validPassage(scene.unlockedNarration)))
         || (scene.unlockedNarration != null && !validPassage(scene.unlockedNarration))

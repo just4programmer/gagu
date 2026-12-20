@@ -9,7 +9,9 @@
     <noscript>Enable JavaScript to reset the adventure.</noscript>
     <script type="module">
       import { resetProgress } from "../src/scripts/progress.js";
+      import { rememberedKey } from "../src/scripts/remember.js";
 
+      await rememberedKey("forget").catch(() => {});
       resetProgress();
       location.replace("../");
     </script>

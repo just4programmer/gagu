@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 72">
+  <defs>
+    <radialGradient id="pearl" cx=".32" cy=".25" r=".8">
+      <stop stop-color="#fffce6"/>
+      <stop offset=".42" stop-color="#ffdbad"/>
+      <stop offset=".68" stop-color="#d67e61"/>
+      <stop offset="1" stop-color="#823d30"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="59" cy="56" rx="41" ry="9" fill="#702a14" opacity=".38"/>
+  <g transform="rotate(-13 50 36)">
+    <path fill="url(#pearl)" stroke="#9e5438" stroke-width="1.5" d="M32 55Q-1 39 11 27Q9 19 22 18Q24 8 37 11Q42 3 52 9Q63 3 69 14Q82 11 83 24Q102 35 77 48L60 55L63 63L49 61Q36 66 30 62Z"/>
+    <path d="M43 59Q18 43 12 27M44 59Q23 29 23 18M46 59Q33 30 37 11M48 59Q46 23 52 9M50 59Q64 21 69 14M53 59Q79 34 83 24" fill="none" stroke="#973a31" stroke-width="3" opacity=".52"/>
+    <path d="M42 55Q19 33 17 24M44 55Q27 23 29 16M46 55Q39 20 43 12M49 55Q51 21 58 12M52 55Q69 23 75 18M55 55L85 31" fill="none" stroke="#fffbdc" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+    <path d="M11 31Q8 20 22 19Q24 10 37 12Q42 5 52 10Q61 5 68 15" fill="none" stroke="#fffce5" stroke-width="3"/>
+  </g>
+</svg>

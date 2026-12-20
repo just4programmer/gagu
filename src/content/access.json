@@ -1,0 +1,6 @@
+{
+  "kdf": "PBKDF2-SHA256",
+  "iterations": 600000,
+  "salt": "lnrRDwkaBljvxZrzDIXSKA==",
+  "proof": "L0btdDoqktZUuSUQWhdougFJ0yxDvOr4GX97jQ=="
+}

@@ -8,6 +8,8 @@
 }
 
 .frame[data-scene="bottle"] {
+  --anchor: 47%;
+  --height-anchor: 91%;
   container-type: size;
   overflow: clip;
 }
@@ -22,88 +24,183 @@
   transform-origin: 49% 52%;
 }
 
-.frame[data-scene="bottle"] {
-  --anchor: 68%;
-  --height-anchor: 85%;
+.beach-find, .bottle {
+  position: absolute;
+  translate: -50% -50%;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.beach-find::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sprite) center / contain no-repeat;
+  filter: drop-shadow(2px 2px 1px #6d2d166b);
+}
+
+.shell {
+  --sprite: url("../assets/beach/shell.svg");
+  left: 54%;
+  top: 82%;
+  width: max(3.5%, 2.75rem);
+  aspect-ratio: 1;
+}
+
+.coconut {
+  --sprite: url("../assets/beach/coconut.svg");
+  left: 76%;
+  top: 83%;
+  width: max(5.7%, 3.25rem);
+  aspect-ratio: 1;
+}
+
+.crab {
+  --sprite: url("../assets/beach/crab.svg");
+  left: 85%;
+  top: 71%;
+  width: max(4.8%, 3rem);
+  aspect-ratio: 1;
+}
+
+/* This rock is part of the painting. */
+.rock {
+  left: 66.5%;
+  top: 61%;
+  width: 7.5%;
+  height: 6%;
+}
+
+.rock::before {
+  background: radial-gradient(ellipse, #ffe7a654, transparent 70%);
+  opacity: 0;
+}
+
+.rock.examined::before {
+  opacity: 1;
 }
 
 .bottle {
-  position: absolute;
-  left: 68%;
-  top: 79%;
-  width: clamp(7rem, 13%, 17rem);
+  left: 37.45%;
+  top: 84.2%;
+  width: 8%;
   aspect-ratio: 2;
-  transform: translate(-50%, -50%) rotate(-4deg);
-  filter: drop-shadow(3px 5px 3px #622e1085);
-  transition: filter 250ms;
 }
 
-.bottle::before {
-  content: "";
-  position: absolute;
-  inset: 64% -7% 8% 22%;
-  background: radial-gradient(ellipse, #613612bf, transparent 70%);
-  transform: rotate(-3deg);
-}
-
+/* Trace the upper edge of the driftwood, keeping the cork and glass above it.
+   The image scales with the wood even when the button grows for touch. */
 .bottle img {
-  clip-path: polygon(0 0, 100% 0, 100% 73%, 85% 72%, 82% 74%, 76% 73%, 60% 78%, 56% 77%, 50% 80%, 39% 80%, 30% 82%, 0 84%);
+  height: auto;
+  top: 50%;
+  translate: 0 -50%;
+  clip-path: polygon(0 0, 100% 0, 100% 27%, 95% 32%, 81% 41%, 67% 48%,
+    54% 54%, 42% 42%, 36% 45%, 28% 61%, 23% 61%, 20% 67%, 14% 68%, 10% 75%, 0 76%);
+  filter: saturate(.88) brightness(.93);
 }
 
-.bottle:is(:hover, :focus-visible) {
-  filter: brightness(1.12) drop-shadow(0 0 5px #fff5ad) drop-shadow(0 0 16px #ffac29);
+.bottle:is(:hover, :focus-visible, .glint) img, .beach-find.examined::before {
+  filter: brightness(1.15) drop-shadow(0 0 5px #fff5ad) drop-shadow(0 0 12px #ffac29);
 }
 
-.bottle::after {
+.bottle.glint::after {
   content: "";
   position: absolute;
-  width: clamp(22px, 2.4vw, 42px);
+  width: clamp(18px, 2vw, 36px);
   aspect-ratio: 1;
   left: 37%;
-  top: 34%;
+  top: 28%;
   background: white;
   clip-path: polygon(50% 0, 56% 41%, 100% 50%, 56% 57%, 50% 100%, 44% 57%, 0 50%, 44% 41%);
   translate: -50% -50%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bottle::after {
-    animation: glint 5s ease-in-out 1s infinite both;
+  .bottle.glint::after {
+    animation: glint 2.5s ease-in-out infinite;
   }
 
-  .bottle:is(:hover, :focus-visible)::after {
-    animation: none;
+  .beach-find::before {
+    transition: filter 180ms, scale 180ms;
+  }
+
+  .beach-find.examined::before {
+    scale: 1.08;
   }
 }
 
 @keyframes glint {
-  0%, 32%, 100% { scale: 0; opacity: 0; }
-  14% { scale: 1.2; opacity: 1; }
+  0%, 65%, 100% { scale: 0; opacity: 0; }
+  32% { scale: 1.2; opacity: 1; }
 }
 
-/* Leave the sunlit sand to the right of the text unobscured. */
+.beach-reply:not(:empty) {
+  position: absolute;
+  max-width: min(16rem, 100% - 3rem);
+  width: max-content;
+  left: clamp(min(50%, 9.5rem), var(--x), max(50%, 100% - 9.5rem));
+  translate: -50% calc(-100% - 0.5rem);
+  background: #111822f2;
+  border: 1px solid #efc881bc;
+  border-radius: .35rem;
+  padding: .6rem .9rem;
+  box-shadow: 0 4px 16px #160c0759;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+#beach-hint {
+  min-height: 44px;
+  padding-inline: .5rem;
+  color: var(--ivory);
+  text-shadow: 0 1px 5px #070e19;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: .35em;
+}
+
+#beach-hint:hover {
+  color: var(--gold);
+}
+
+/* Bring the finds into the visible stretch of shore beside the log. */
+@container (aspect-ratio < 7/5) or (height <= 34rem) {
+  .rock { left: 48.6%; top: 78.7%; width: 4%; height: 4%; }
+  .shell { left: 55%; top: 86%; }
+  .coconut { left: 45%; top: 89%; }
+  .crab { left: 60%; top: 75%; }
+}
+
+.scene[data-scene="bottle"]::before {
+  background: linear-gradient(#070e1980, transparent 18%),
+    linear-gradient(transparent 84%, #070e19ea 96%);
+}
+
 @media (min-width: 64rem) and (orientation: landscape) and (min-height: 34.01rem) {
+  @container (aspect-ratio < 7/5) {
+    .coconut { left: 66%; top: 81%; }
+    .shell { left: 54%; top: 83%; }
+    .crab { left: 71%; top: 71%; }
+  }
+
   .scene[data-scene="bottle"] .passage {
-    margin-left: 0;
-    width: 54%;
+    width: min(45rem, 100% - 32rem);
   }
 
-  .scene[data-scene="bottle"] nav {
-    position: static;
-    margin-top: 1.25rem;
-  }
-
-  .scene[data-scene="bottle"]::before {
-    background: linear-gradient(#070e1980, transparent 18%),
-      radial-gradient(ellipse 74% 58% at 12% 101%, #050c18 20%, #050c18b8 55%, transparent 85%),
-      linear-gradient(transparent 84%, #070e1999);
+  .scene[data-scene="bottle"] nav:has(#next) {
+    position: absolute;
+    inset: auto 0 -.65rem;
+    margin: 0;
   }
 }
 
 @media (max-width: 63.999rem) and (min-height: 42.01rem), (orientation: portrait) {
   .scene[data-scene="bottle"] .stage {
-    height: 70%;
-    mask-image: linear-gradient(black 82%, transparent);
+    height: min(75%, 155vw);
+    mask-image: linear-gradient(black 91%, transparent);
   }
 
   .scene[data-scene="bottle"]::before {
@@ -113,27 +210,56 @@
 
 @media (orientation: portrait) and (max-height: 45rem) {
   .scene[data-scene="bottle"] .stage {
-    height: 60%;
+    height: 70%;
   }
 }
 
 @media (max-height: 34rem) and (orientation: landscape),
   (max-height: 42rem) and (max-width: 63.999rem) and (orientation: landscape) {
   .frame[data-scene="bottle"] {
-    --anchor: 83%;
-  }
-
-  .bottle {
-    left: 56%;
-    top: 81%;
+    --anchor: 51%;
   }
 
   .scene[data-scene="bottle"] nav {
-    width: max(56%, 17rem);
+    width: min(100%, max(48%, 17.5rem));
     margin-left: auto;
   }
 
   .scene[data-scene="bottle"] .stage {
-    mask-image: linear-gradient(to right, black 53%, transparent);
+    mask-image: linear-gradient(to right, black 76%, transparent);
+  }
+
+  .beach-reply:not(:empty) {
+    left: 42%;
+    max-width: min(13rem, 75% - 2rem);
+    font-size: .92rem;
+  }
+
+  .scene[data-scene="bottle"]::before {
+    background: linear-gradient(#070e1980, transparent 22%),
+      radial-gradient(ellipse 57% 58% at 93% 42%, #070e19 49%, transparent);
+  }
+}
+
+@media (orientation: landscape) and (max-width: 70rem) {
+  .scene[data-scene="bottle"] .travel {
+    padding-inline: .55rem;
+    gap: .4rem;
+    letter-spacing: .09em;
+  }
+
+  .scene[data-scene="bottle"] .arrow {
+    width: 1rem;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 34rem) {
+  .scene[data-scene="bottle"] nav {
+    width: 45%;
+    flex-direction: column;
+  }
+
+  .scene[data-scene="bottle"] #next {
+    margin: 0;
   }
 }

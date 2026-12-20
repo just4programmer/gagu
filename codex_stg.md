@@ -1,22 +1,20 @@
-# The Lost Treasure — Scene-by-scene adventure plan
+# Find The Treasure — Scene-by-scene adventure plan
 
 [AGENTS.md](AGENTS.md) holds durable conventions. [README.md](README.md) describes the implementation that currently runs and how to preview it.
 
 ## Status and scope
 
-Phase 6 is implemented and ready for review. Phase 4 is on hold. The existing bottle and letter lead to the mountain, then the Sudoku gate and treasure room.
+All seven phases are implemented. The treasure room is ready for review. The personal letter, gift messages, purse and final note photos, and birthday URL still need final content.
 
-Each phase owns one numbered scene. Phase 1 also handles changes shared by the whole game. The beach has three playable iterations within Phase 4. Each checkbox represents a deliverable.
+Each phase owns one numbered scene. Phase 1 also handles changes shared by the whole game. Each checkbox represents a deliverable.
 
 - [x] Phase 1 · Ship invitation and shared changes
 - [x] Phase 2 · Cabin coordinate challenge
 - [x] Phase 3 · Island arrival
-- [ ] Phase 4A · Beach search and bottle discovery
-- [ ] Phase 4B · Personal challenge at the bottle
-- [ ] Phase 4C · Letter and mountain clue on the beach
+- [x] Phase 4 · Beach search, letter and cave clue
 - [x] Phase 5 · Mountain entrance
 - [x] Phase 6 · Sudoku gate
-- [ ] Phase 7 · Treasure room and final surprise
+- [x] Phase 7 · Treasure room and final surprise
 
 ## Iteration workflow
 
@@ -29,34 +27,35 @@ Each phase owns one numbered scene. Phase 1 also handles changes shared by the w
 
 Build a personalized treasure hunt with cinematic artwork. The creator talks directly to his girlfriend in the same affectionate, mischievous voice he would use when texting her. Keep messages short, use gentle teasing where it suits the couple, and keep the next action clear. Remove third-person narration, the storm and shipwreck, the fictional ribbon story, and the final reference to picking up the oars. A ribbon may remain as a visual detail without a fictional explanation.
 
-Give the challenges variety. Finding the island starts with a personal riddle and a Google Maps lookup. Finding the bottle uses exploration. Opening it draws on shared memories. The letter provides a quiet personal moment. The mountain leads to the existing Sudoku, and the cave rewards her with gifts and the final external birthday surprise. Do not add a substantial challenge between the letter and Sudoku.
+Give the challenges variety. Finding the island starts with a personal riddle and a Google Maps lookup. Finding the hidden bottle opens the letter directly. The letter provides a quiet personal moment. The mountain leads to the existing Sudoku, and the cave rewards her with gifts and the final external birthday surprise. Do not add a substantial challenge between the letter and Sudoku.
 
-The intended flow is ship invitation → island challenge → island arrival → beach search → personal bottle challenge → letter over the beach → mountain → Sudoku gate → gift hunt → final external birthday website. The letter and personal challenge belong to the beach rather than requiring extra numbered scenes.
+The intended flow is ship invitation → island challenge → island arrival → beach search → letter over the beach → mountain → Sudoku gate → gift hunt → birthday note → external birthday website.
 
 ## Existing implementation and reuse
 
 The current `story.json` contains seven playable scenes. Preserve retained IDs when changing copy or order.
 
-| Current scene | Revised role | Existing assets |
-| --- | --- | --- |
-| `voyage` | Direct invitation on the ship | `01-ship.webp`, sunlight and water effects |
-| Former `storm` | Removed from the playable flow | Original artwork is retained |
-| `cabin` | Unlock the route with coordinates | `08-cabin.webp`, converted from the supplied `08 - cabin.png` |
-| `landfall` | Congratulate her and introduce the letter search | `03-island-landing.webp` |
-| `bottle` | Hidden-object search, personal challenge, letter, next instruction | `04-island.webp`, separate `04b-bottle.webp`, parchment |
-| `mountain` | Find the star and approach the entrance | `05-mountain.webp`, mountain hotspot and zoom |
-| `gate` | Sudoku, side quest, and gate opening | `06-rune-gate.webp`, `rune-sudoku.png` |
-| `cave` | Gifts, collection, final link | `07-treasure-cave.webp`, parcel sprite |
+| Current scene  | Revised role                                     | Existing assets                                                 |
+| -------------- | ------------------------------------------------ | --------------------------------------------------------------- |
+| `voyage`       | Direct invitation on the ship                    | `01-ship.webp`, sunlight and water effects                      |
+| Former `storm` | Removed from the playable flow                   | Original artwork is retained                                    |
+| `cabin`        | Unlock the route with coordinates                | `08-cabin.webp`, converted from the supplied `08 - cabin.png`   |
+| `landfall`     | Congratulate her and introduce the letter search | `03-island-landing.webp`                                        |
+| `bottle`       | Hidden-object search, letter and cave clue       | `04-island.webp`, `04b-bottle.webp`, `assets/beach/`, parchment |
+| `mountain`     | Find the star and approach the entrance          | `05-mountain.webp`, mountain hotspot and zoom                   |
+| `gate`         | Sudoku, side quest, and gate opening             | `06-rune-gate.webp`, `rune-sudoku.png`                          |
+| `cave`         | Gifts, collection, final link                    | `07-treasure-cave.webp`, parcel sprite                          |
 
-The app uses semantic HTML, CSS, native browser modules, and JSON content with no build step or runtime dependencies. Keep the GitHub Pages repository-path support.
+The app uses semantic HTML, CSS, native browser modules, and JSON content with no build step or runtime dependencies. GitHub Pages serves the repository root so the creator can edit files from a phone.
 
-- `game.js` loads scenes, types passages, controls transitions and navigation, and currently opens the letter directly from the bottle. Several behaviors use scene IDs, so changing JSON alone will not implement the new challenges.
+- `game.js` loads scenes, types passages and controls transitions and navigation.
+- `beach.js` handles the bottle, optional objects and hints on the beach.
 - `weather.js` provides voyage light and water glints.
 - `letter.js` already provides the animated scrollable Markdown parchment and saved reading position.
 - `gate.js` already provides Sudoku enlargement, answer submission, remembered unlock, and animated opening.
 - `treasure.js` already supports parcels, notes, shopping choices, collection, extra shelf views, mobile panning, and a final link after all ordinary gifts.
-- `progress.js` owns site-scoped saves and in-memory fallback. Resume currently enforces the cabin route, letter, mountain, and gate. Extend that ordering for the new challenges.
-- Existing gift notes, letter, Sudoku, and final destination contain sample content. `birthday.json` is outside the active external final-link flow.
+- `progress.js` owns site-scoped saves and in-memory fallback. Resume currently enforces the cabin route, letter, mountain, and gate.
+- The letter, gift notes and final destination use draft content. `birthday.json` is outside the active external final-link flow.
 
 Preserve the typewriter, transitions, fullscreen control, shared navigation, accessibility, reduced motion, and working downstream interactions. Keep original artwork. New art belongs in `codex/images/` with delivery copies under `src/assets/`.
 
@@ -67,6 +66,8 @@ Preserve the typewriter, transitions, fullscreen control, shared navigation, acc
 Keep the girl, sunset, distant islands, and gentle voyage animation. Start directly here with a short message.
 
 > Hey Babe ❤️
+>
+> Many many happy returns of the day.... Happy Birthday
 >
 > I've hidden a treasure (your surprise) somewhere on an island.
 >
@@ -108,59 +109,26 @@ Use `03-island-landing.webp`. Frame the girl, rowboat, pier, and mountain to fit
 
 ### 4 · Beach
 
-#### 4A · Beach search and sealed bottle
+> Alright, babe. Let’s see if you can find my letter 👀
 
-Keep the still beach. Its driftwood, shoreline rocks, palm roots, pier, and sand provide hiding places. The bottle is already a separate sprite, so conceal it partly behind the foreground driftwood with glass and cork visible. Final placement requires desktop and phone crop checks. Remove the immediate recurring sparkle that currently gives its position away. Keep hover and keyboard focus feedback, usable touch targets, and progressive help.
+Keep the bottle tucked behind the driftwood with a little cork, glass and ribbon visible. The opening prompt leaves the hiding spot a surprise. Hover, keyboard focus or a tap on any of these objects shows a playful reply. She can go straight to the bottle at any time.
 
-> I hope you're good at finding things 👀
+| Object  | Reply                                |
+| ------- | ------------------------------------ |
+| Shell   | Pretty, right? You can keep it.      |
+| Rock    | Yes, babe. That’s a rock 😂          |
+| Coconut | Hungry already?                      |
+| Crab    | Leave him alone, he’s on vacation 😭 |
 
-Optional clickable distractions may include a coconut (“Hungry already?”), shell (“Pretty. You can keep it.”), rock (“Yes babe, that's a rock.”), and crab (“Leave him alone 😭”). These require added sprites or suitable artwork positions. They are optional, never prerequisites or required collection items.
+**Need a hint?** offers three clues on request. The first mentions keeping paper dry, the second points to a bottle near driftwood, and the third adds a glint. Reduced motion keeps it steady. The hints and playful finds reset on each visit and have no effect on the gift collection.
 
-Offer hints on request, progressing from sand, to glass, to a subtle reflection on the bottle. Ensure all possible hiding places remain reachable on narrow screens. Beach panning is an option if framing alone cannot do that, using the cave's existing approach as a reference.
+Selecting the bottle unfolds the parchment immediately. Use `src/static/files/letter.md` for the personal writing, signature and cave clue. Preserve the scroll position on reload or reopening. Fold the letter, press Escape or deliberately tap the backdrop to close it. A scroll ending outside the parchment keeps it open.
 
-Finding the bottle opens a close-up of a rolled letter secured by an antique lock.
+Stay on the beach while the next instruction types.
 
-> You really thought I'd make it that easy? 😂 Let's see how well you remember us.
+> Head towards the mountain and look for a cave.
 
-Discovery and successful opening are separate progress events. Finding the bottle must not mark the letter read or expose its contents. Closing the challenge returns to the beach and allows reopening it.
-
-#### 4B · Personal bottle challenge
-
-Recommended working design combines cropped-photo identification with chronological ordering. Use four or five real shared memories, subject to creator selection and supplied content.
-
-1. Show cropped photographs with a few identification choices per memory.
-2. Correct identification reveals the full photograph and a short personal comment supplied by the creator.
-3. Arrange the revealed memories from oldest to newest. Provide tap or button controls as well as any drag gesture.
-4. When the order is correct, flip the photographs to reveal letters forming a meaningful word or nickname.
-5. The revealed word opens the lock, followed by the existing letter unfolding animation. Decide whether this is automatic or requires entering the revealed word when finalizing the interaction.
-
-The simpler version uses chronological ordering alone. Never require a hidden spelling convention or an ambiguous order. Use distinguishable memories with clear chronology. Allow retries without lives, countdowns, or penalties. Offer hints when requested.
-
-Preserve all proposed alternatives for the creator's selection.
-
-- Memory timeline alone uses five or six photos or illustrations. Their backs reveal a word after correct ordering.
-- Two truths and a lie uses three rounds of relationship statements, releasing one lock per correct round. Statements and teasing responses come from the creator.
-- An inside-joke crossword uses four or five personal clues. Highlighted squares form the opening word. Account for alternate spellings and valid answers.
-- Cropped-photo identification alone reveals each complete photo after the correct choice, with a personal comment.
-- A playful “How well do you know me?” quiz uses specific habits and amusing answer choices.
-
-Illustrated objects representing memories can replace real photographs. Choose actual photos versus illustrations with the creator before preparing assets. Files deployed with the static site can be accessed independently of gameplay, so choose content appropriate for publication.
-
-#### 4C · The letter and its closing clue
-
-Retain the continuous parchment, unfolding animation, handwriting accents, scroll area, supported Markdown, safe rendering, load retry, and saved reading position. Replace the existing fictional letter with the creator's own writing. Let her read at her own pace. This is the long personal pause midway through the hunt, with the main birthday destination still at the final link.
-
-Suggested ending for adaptation follows.
-
-> Okay, enough of me being emotional. You still have a treasure to find. See that mountain behind the beach? There's a hidden entrance somewhere on it. Find the star. And yes, there's another challenge waiting for you 😂
->
-> Love, your [nickname]
-
-Fold the letter, press Escape, or deliberately select the backdrop to close it. A scroll gesture ending outside must keep it open. Stay on the beach and type the next instruction separately.
-
-> Head towards the mountain and look for a glowing star.
-
-Suggested next label is **Go to the mountain**. Enable it only when this instruction finishes. Reopening the letter preserves the reading position without repeating solved challenges.
+Enable **Go to the mountain** when the instruction finishes. Introduce the star in the mountain scene.
 
 ### 5 · Mountain
 
@@ -182,17 +150,26 @@ Keep the gate closed while she reads or searches. **Enter the cave** starts the 
 
 ### 7 · Gift hunt and final surprise
 
-> You did it, babe! ❤️ I've hidden a few things for you in here. Find every gift to unlock your final surprise.
+> You did it, babe! ❤️ Open the gifts on both sides of the cave to unlock your final surprise.
 
-Keep ordinary catalog parcels separate from the backdrop. Each opens a parchment note with title, personal message, optional images, and labeled shopping choices in new tabs. Several shopping options for one gift remain one parcel. Collect each gift exactly once when its note closes, including via Escape or backdrop.
+Each wrapped parcel opens a parchment note with the title, photo, personal message and **Fold the note**. Select the photo to fit it to the screen. **Actual size** shows the original image with scrolling and touch panning. Closing the photo returns to the open note. Optional shopping choices open in new tabs. Collect each ordinary gift once when the note closes, including via Escape or a backdrop tap. Reopen notes through **Collection**.
 
-Keep the cave collection, mobile collapsed panel, horizontal panning, stable shelf positions, and additional shelf views for catalogs beyond eight ordinary gifts. Start placement with the middle shelves, then alternate sides and heights across six shelf anchors and two ledges. Retune against replacement cave artwork if supplied. The current parcel sprite remains reusable. Its source-generation reference was the cave painting, with honey-brown paper, red ribbon, an ivory tag, and golden upper-right lighting.
+| Gift                 | Stable ID      | Current photo                                 |
+| -------------------- | -------------- | --------------------------------------------- |
+| Walmart Card         | `walmart-card` | `walmart.png`                                 |
+| Your Amex Card       | `amex-card`    | `amex.png`                                    |
+| A Purse              | `purse`        | `parcel.webp` until a purse photo is supplied |
+| Change Your Wardrobe | `wardrobe`     | `visa.png`                                    |
 
-After every ordinary gift is collected, illuminate the center pedestal and reveal a separate final parcel. Before then it stays out of the scene, tab order, inventory, and counts. Replace the old oars inscription with the proposed message.
+Place parcels on the middle shelves first, alternating sides across six shelves and two ledges. Keep horizontal panning, a collapsible collection and extra shelf views for catalogs beyond eight ordinary gifts.
 
-> Oh, and one more thing... This one's my favourite.
+The purse note includes two shopping choices, also available when reopened from the collection. Replace their placeholder URLs and labels with the selected Amazon listings before release.
 
-The parcel links directly to the creator's external birthday website in the same tab. Save progress first. Browser Back restores the collection and final parcel without an extra confirmation screen.
+Once all four gifts are collected, light the center pedestal and reveal the last parcel. It stays outside the inventory and count.
+
+> One last gift, babe. This one’s my favourite ❤️
+
+The last parcel opens a matching birthday note with the opening ship illustration as a temporary photo. **Open your surprise** saves progress and follows the configured birthday link in the same tab. Folding the note leaves the parcel available. Browser Back restores the collection and pedestal.
 
 ## Shared behavior and continuity
 
@@ -201,7 +178,7 @@ The parcel links directly to the creator's external birthday website in the same
 - Previous stays available during typing. Next and the right arrow wait for both text completion and required scene interaction. Dialogs own keyboard input and focus. Prevent double advances and cancel abandoned animation or typing.
 - Decode upcoming art and retain the current frame until it is ready. Reuse restrained crossfades and still cuts for reduced motion. Remove storm-specific timings.
 - Align art and hotspots in the same coordinate system. Test portrait, landscape, narrow widths, and short viewports. Use at least 44 by 44 CSS pixel touch targets and visible focus.
-- Save challenge progress through `progress.js`, scoped to the current site path with in-memory fallback. Track island completion, bottle discovery, personal challenge completion, letter state and position, mountain approach, gate unlock, and gift collection separately.
+- Save challenge progress through `progress.js`, scoped to the current site path with in-memory fallback. Track island completion, letter state and position, mountain approach, gate unlock, and gift collection separately.
 - Resume at the earliest unmet prerequisite. Old scene saves and old letter completion must not skip new challenges. Define a migration that retains compatible gate and gift progress while routing through new prerequisites. Reconcile challenge IDs and content revisions so changed puzzles do not inherit stale completion. Final migration details belong to the corresponding phases.
 - `/refresh/` under the deployment path resets the full adventure, including new challenge state. Keep reload, revisit, final-link return, and reset behavior coherent throughout implementation.
 
@@ -233,15 +210,9 @@ Remove the playable storm, its runtime weather effects, framing, and transition 
 
 ### Phase 4 · Beach
 
-On hold. The playable preview uses the existing bottle and letter flow.
+**Delivered.** A hidden bottle, four optional beach finds, three hints and a direct path to the letter. A separate cave clue follows the fold. The letter body and signature remain placeholders.
 
-Keep the hunt, challenge, and letter in the same scene. Review each of these playable iterations separately.
-
-**4A · Find the bottle.** Deliver a concealed bottle, progressive hints, and a close-up. Select the final placement and any optional distractions or panning after inspecting the crop. Until 4B, allow the existing letter to open from the close-up in the preview. Check that the bottle is reachable on phones and by keyboard, and that closing the close-up preserves discovery without marking the letter read. Proposed module is `bottle.js`.
-
-**4B · Unlock the bottle.** Deliver a complete personal puzzle between discovery and the existing letter. Settle the mechanic, media, word, comments, and answer order here. Use labeled samples while awaiting personal content. Proposed module is `memory.js` with editable data in `challenges.json`. Replace the temporary direct opening from 4A. Test retries, hints, unambiguous ordering, keyboard and touch use, dismissal, partial progress, reload, and old saves. A letter load failure must allow retry without repeating a solved puzzle.
-
-**4C · Read the letter.** Deliver the personal parchment and its closing clue using supplied writing or a marked draft. Folding keeps the beach visible while the mountain instruction types. **Go to the mountain** becomes available on completion. Check scroll position, Escape, deliberate backdrop dismissal, open-letter reload, clue reload, and reopening without repeating the challenge.
+**Verified in Chrome.** Played from the ship through the beach to the mountain under a repository subpath. Checked hover, keyboard activation, touch in portrait and landscape, hints, reduced motion, letter reopening on reload, Escape, backdrop and fold controls, navigation during typing, and backtracking.
 
 ### Phase 5 · Mountain
 
@@ -257,11 +228,13 @@ Keep the hunt, challenge, and letter in the same scene. Review each of these pla
 
 ### Phase 7 · Treasure room and final surprise
 
-**Deliverable.** A playable gift hunt with notes, shopping options, persistent collection, and the final parcel leading to the birthday destination. Use sample entries until the creator supplies the catalog and URL. Retune placement if replacement art changes the shelves.
+**Delivered.** Four shelf gifts, responsive photo notes, a persistent collection and a separate birthday note on the pedestal. The final link uses `https://example.com/` for the preview.
 
-Verify note dismissal, one collection entry per gift, catalog additions and removals, extra shelf views, phone reachability, final reveal timing, and browser Back from the destination.
+**Verified in Chrome.** Played from the ship through the final note under a repository subpath. Checked keyboard and touch, panning, reduced motion, collection and reveal animations, long messages, extra shelves, invalid URL retry, reload and backtracking. Simulated the external destination locally to verify same-tab navigation and browser Back. Verified all three card photos at 1536 × 1024 and tested alternate JSON values for the last note, button label and destination.
 
 ### Full playthrough before release
+
+**Password entry.** The blurred welcome screen requires the invitation password before starting the game. Remembering the browser is optional. The repository deploys directly from `main`, and the content files are public. Before generating the QR code, verify the published URL in a private browser window.
 
 After the seven scenes, deliver a complete preview from a fresh ship visit through the final link. Resolve remaining placeholders, check voice and pacing together, validate assets, descriptions, IDs, and links, and update the README. Test resume, reset, slow or failed loads, unavailable browser storage, and the GitHub Pages repository path. Record outstanding creator inputs if any remain. Publishing is a separate creator-directed action.
 
@@ -269,32 +242,30 @@ After the seven scenes, deliver a complete preview from a fresh ship visit throu
 
 These are design estimates, not measured playtest results. Adjust after a complete playthrough.
 
-| Activity | Target |
-| --- | --- |
-| Invitation | About 15 seconds |
-| Island challenge | 2–3 minutes |
-| Arrival | About 15 seconds |
-| Bottle search | 1–2 minutes |
-| Personal challenge | 3–5 minutes |
-| Letter | 2–4 minutes |
+| Activity          | Target           |
+| ----------------- | ---------------- |
+| Invitation        | About 15 seconds |
+| Island challenge  | 2–3 minutes      |
+| Arrival           | About 15 seconds |
+| Bottle search     | 1–2 minutes      |
+| Letter            | 2–4 minutes      |
 | Mountain approach | About 20 seconds |
-| Sudoku | 5–10 minutes |
-| Gift hunt | 3–5 minutes |
+| Sudoku            | 5–10 minutes     |
+| Gift hunt         | 3–5 minutes      |
 
-The earlier proposal targeted approximately 17–30 minutes overall. The individual ranges allow roughly 17–31 minutes. Sudoku difficulty and reading length dominate the total. Keep retries generous and the emotional pause unhurried.
+The individual ranges total roughly 14–26 minutes. Sudoku difficulty and reading length dominate the total. Keep retries generous and the emotional pause unhurried.
 
 ## Editable files and formats
 
-Story, cabin, letter, Sudoku and gift files are active. The personal challenge content file is planned. Retain the existing formats unless a phase explicitly needs an extension.
+Story, cabin, letter, Sudoku and gift files are active. Retain the existing formats unless a phase explicitly needs an extension.
 
-| File | What the creator edits |
-| --- | --- |
-| `src/content/story.json` | Ordered `scenes` entries with `id`, `artwork`, `alt`, and `narration` paragraphs. Set `nextLabel` to name the forward action and increment `passageRevision` when changed text should type again. Use `afterLetterNarration` for the beach clue, `unlockedNarration` for the open gate and `revealNarration` for the final parcel. |
-| `src/static/files/letter.md` | The complete personal essay and clue. See the README for supported formatting. |
-| `src/content/navigation.json` | Destination, tolerance in metres, Google Maps URL and ordered cabin hints. All published configuration is readable by visitors. |
-| `src/content/challenges.json` (planned) | Personalized challenge content, hints, retry messages, and stable challenge IDs. Final schema will follow the selected mechanics. |
-| `src/content/puzzle.json` | Image path, accessible description, order instruction, and generated answer digest. |
-| `src/content/gifts.json` | Ordinary parcels in `gifts`, plus one required `finalGift` link. The external destination supersedes the local birthday placeholder. |
+| File                          | What the creator edits                                                                                                                                                                                                                                                                                                                                                                             |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/content/story.json`      | Ordered `scenes` entries with `id`, `artwork`, `alt`, and `narration` paragraphs. Set `nextLabel` to name the forward action and increment `passageRevision` when changed text should type again. Edit the beach replies in `finds` and optional clues in `hints`. Use `afterLetterNarration` for the cave clue, `unlockedNarration` for the open gate and `revealNarration` for the final parcel. |
+| `src/static/files/letter.md`  | The complete personal essay and clue. See the README for supported formatting.                                                                                                                                                                                                                                                                                                                     |
+| `src/content/navigation.json` | Destination, tolerance in metres, Google Maps URL and ordered cabin hints. All published configuration is readable by visitors.                                                                                                                                                                                                                                                                    |
+| `src/content/puzzle.json`     | Image path, accessible description, order instruction, and generated answer digest.                                                                                                                                                                                                                                                                                                                |
+| `src/content/gifts.json`      | Ordinary notes in `gifts`, plus one required `finalGift` note. Change `finalGift.message` for the personal note, `finalGift.label` for the button and `finalGift.url` for the destination. The external destination supersedes the local birthday placeholder.                                                                                                                                     |
 
 ### Puzzle example
 
@@ -315,8 +286,12 @@ Changing the puzzle means replacing the image and instructions and generating a 
 {
   "gifts": [
     {
-      "id": "gift-card-01",
-      "title": "[Gift card name]",
+      "id": "walmart-card",
+      "title": "Walmart Card",
+      "image": {
+        "src": "assets/gifts/walmart.png",
+        "alt": "A Walmart gift card."
+      },
       "message": "[Your note for this card]",
       "options": []
     },
@@ -326,31 +301,37 @@ Changing the puzzle means replacing the image and instructions and generating a 
       "message": "[Your note about the purse]",
       "options": [
         { "label": "Chestnut leather", "url": "https://example.com/chestnut" },
-        { "label": "Black with a gold clasp", "url": "https://example.com/black" }
+        {
+          "label": "Black with a gold clasp",
+          "url": "https://example.com/black"
+        }
       ]
     }
   ],
   "finalGift": {
-    "label": "Open the last gift",
+    "title": "Happy Birthday, Babe ❤️",
+    "image": {
+      "src": "assets/scenes/01-ship.webp",
+      "alt": "The ship at sunset."
+    },
+    "message": "[Your birthday note]",
+    "label": "Open your surprise",
     "url": "https://example.com/surprise"
   }
 }
 ```
 
 - Copy the first entry for each additional card, assigning a unique stable ID. Each ordinary entry requires `id`, `title`, `message`, and `options`. Use an empty array for a note alone. Each option requires a short label and HTTPS URL. Never render a raw URL as its caption.
-- Optional `image` on a gift or option takes `{ "src": "assets/gifts/example.webp", "alt": "Description of the gift" }`. The scene supplies the wrapped parcel artwork automatically.
-- Count one gift per ordinary entry, independent of its links. With N total gifts there are N−1 ordinary entries and one separate final link. Require at least one ordinary entry for this hunt. Check required fields, duplicate IDs, local files, placeholder values, and links before release. An invalid or missing catalog should offer retry and keep the final object hidden.
+- Optional `image` on a gift, the final note or a shopping option takes `{ "src": "assets/gifts/example.webp", "alt": "Description of the gift" }`. The scene supplies the wrapped parcel artwork automatically.
+- Count one gift per ordinary entry, independent of its links. The separate `finalGift` requires `title`, `message`, `label` and an HTTPS `url`. Require at least one ordinary entry for this hunt. Check required fields, duplicate IDs, local files, placeholder values, and links before release. An invalid or missing catalog should offer retry and keep the final object hidden.
 
 ## Open decisions and creator inputs
 
 These choices remain open within the approved overall direction. Resolve them when reviewing the corresponding scene.
 
-- Personal mechanic. Recommended cropped-photo identification plus timeline, with the simpler timeline and other alternatives above available. Confirm the revealed word and whether entering it is a separate action.
-- Personal media. Real photos or illustrated memories. Supply selected memories, chronological order, answer choices, comments, descriptions, and any desired crop details.
 - Voice. Confirm how closely to use the draft teasing, emoji, button labels, retry messages, and hints. The creator's normal texting voice guides final copy.
-- Beach scope. Decide on optional distractions and panning after framing tests. The hidden bottle, progressive hints, and accessible discovery are core requirements.
-- Letter. Supply personal essay, greeting, signature, and final mountain instruction. Remove every fictional ribbon or shipwreck reference from the current draft.
-- Rewards. Supply gift titles, notes, shopping options, optional product images, final website URL, and any revised cave painting.
+- Letter. Supply the personal essay, greeting and signature. Keep the cave clue consistent with the instruction after folding.
+- Rewards. Replace the draft reasons, birthday note, temporary purse and birthday images, and placeholder URL.
 - Progress migration. Finalize field names and challenge revision rules during implementation, preserving compatible collection and gate progress while enforcing newly introduced prerequisites.
 
-Review the rune gate before refining the treasure room in Phase 7.
+Review the treasure room before the final content pass.

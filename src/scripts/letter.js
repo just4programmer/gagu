@@ -57,7 +57,7 @@ async function loadLetter() {
   reading.focus();
   article.textContent = "Opening the letter…";
   try {
-    const response = await fetch(new URL("../static/files/letter.md", import.meta.url), { signal });
+    const response = await fetch(new URL("../static/files/letter.md", import.meta.url), { signal, cache: "no-cache" });
     if (!response.ok) throw new Error("Letter request failed: " + response.status);
     const text = await response.text();
     if (!text.trim()) throw new Error("Empty letter");
