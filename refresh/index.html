@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Restart the adventure</title>
+  </head>
+  <body>
+    <noscript>Enable JavaScript to reset the adventure.</noscript>
+    <script type="module">
+      import { resetProgress } from "../src/scripts/progress.js";
+
+      resetProgress();
+      location.replace("../");
+    </script>
+  </body>
+</html>

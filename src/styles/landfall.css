@@ -1,0 +1,37 @@
+.frame[data-scene="landfall"] {
+  --focus: 42% 78%;
+}
+
+@media (min-width: 64rem) and (min-height: 34.01rem) and (orientation: landscape) {
+  .scene[data-scene="landfall"] .passage {
+    width: min(31rem, 49%);
+    margin-right: 0;
+    text-align: right;
+  }
+
+  .scene[data-scene="landfall"]::before {
+    background:
+      linear-gradient(to bottom, #050a2270, transparent 16%),
+      linear-gradient(to top, #070e19d9, transparent 25%),
+      radial-gradient(ellipse 65% 55% at 96% 104%, #050a14 25%, #050a14bc 56%, transparent 95%);
+  }
+}
+
+@media (orientation: portrait) {
+  .scene[data-scene="landfall"] .stage {
+    height: 66%;
+    mask-image: linear-gradient(black 86%, transparent);
+  }
+
+  .frame[data-scene="landfall"] {
+    --focus: 42% center;
+  }
+}
+
+@media (max-height: 34rem) and (orientation: landscape),
+  (max-height: 42rem) and (max-width: 63.999rem) and (orientation: landscape) {
+  .scene[data-scene="landfall"] .stage {
+    width: 73%;
+    mask-image: linear-gradient(to right, black 55%, transparent);
+  }
+}

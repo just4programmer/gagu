@@ -1,0 +1,95 @@
+{
+  "scenes": [
+    {
+      "id": "voyage",
+      "artwork": "assets/scenes/01-ship.webp",
+      "alt": "A girl stands at the rail of a sailing ship, watching the sun sink behind distant islands. A red ribbon flies from the mast.",
+      "nextLabel": "Find the island",
+      "passageRevision": 1,
+      "narration": [
+        "Hey Babe ❤️",
+        "I've hidden a treasure (your surprise) somewhere on an island.",
+        "But first, you'll have to find that island yourself.",
+        "Good luck, hehe."
+      ]
+    },
+    {
+      "id": "cabin",
+      "artwork": "assets/scenes/08-cabin.webp",
+      "alt": "A laptop sits on a nautical chart between a brass compass and a telescope in the candlelit cabin.",
+      "nextLabel": "Set sail",
+      "narration": [
+        "Oh wait… I forgot to tell you where the island is 😂",
+        "Check the laptop, babe. You’ll have to figure this one out."
+      ],
+      "unlockedNarration": [
+        "You got it, babe ❤️",
+        "My favourite place in the whole world is wherever you are."
+      ]
+    },
+    {
+      "id": "landfall",
+      "artwork": "assets/scenes/03-island-landing.webp",
+      "alt": "She steps out of a rowboat onto a sunlit beach beneath a mountain. A wooden pier stretches out from the palms.",
+      "nextLabel": "Search the beach",
+      "passageRevision": 2,
+      "narration": [
+        "Congratulations, babe, you made it! ❤️",
+        "Somewhere on this island, I’ve hidden a letter just for you.",
+        "Find it. It’ll tell you what to do next."
+      ]
+    },
+    {
+      "id": "bottle",
+      "artwork": "assets/scenes/04-island.webp",
+      "alt": "A weathered pier reaches into turquoise water. A glass bottle lies on the sand beyond the driftwood.",
+      "nextLabel": "Go to the mountain",
+      "passageRevision": 1,
+      "narration": [
+        "Search the sand beyond the pier for your first clue to the treasure."
+      ],
+      "afterLetterNarration": [
+        "Head towards the mountain and look for a glowing star."
+      ]
+    },
+    {
+      "id": "mountain",
+      "artwork": "assets/scenes/05-mountain.webp",
+      "alt": "A mountain rises over the bay. A dark cave opens in the rock above the palms.",
+      "nextLabel": "Approach the gate",
+      "passageRevision": 1,
+      "narration": [
+        "See that glowing star? Select it to find the hidden entrance."
+      ]
+    },
+    {
+      "id": "gate",
+      "artwork": "assets/scenes/06-rune-gate.webp",
+      "alt": "A star and a ring of turquoise runes glow around a stone door draped in vines.",
+      "nextLabel": "Enter the cave",
+      "passageRevision": 1,
+      "narration": [
+        "One last challenge, babe. Solve the Sudoku and enter the three gold digits from top to bottom."
+      ],
+      "solvedNarration": [
+        "You cracked it, babe! ❤️",
+        "Quick side quest before you go in. Type “143 number significance” into Google and see what comes up."
+      ],
+      "unlockedNarration": [
+        "Follow the golden light into the treasure room."
+      ]
+    },
+    {
+      "id": "cave",
+      "artwork": "assets/scenes/07-treasure-cave.webp",
+      "alt": "Sunlight pours through the roof of a cavern onto a stone pedestal between two rows of shelves.",
+      "passageRevision": 1,
+      "narration": [
+        "Search the shelves on both sides of the cave. Open every parcel to uncover the last surprise."
+      ],
+      "revealNarration": [
+        "One more thing, babe. Open the last gift for your final surprise."
+      ]
+    }
+  ]
+}

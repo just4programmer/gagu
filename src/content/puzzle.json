@@ -1,0 +1,6 @@
+{
+  "image": "assets/puzzles/rune-sudoku.png",
+  "alt": "Sudoku. Gold cells are empty. Row 1: gold, 5, 7, blank, 9, 4, blank, blank, 3. Row 2: 6, 2, blank, 7, 5, 1, 9, blank, blank. Row 3: blank, blank, 8, blank, blank, 6, 5, 1, 7. Row 4: 2, 7, blank, gold, 8, blank, 3, 9, blank. Row 5: blank, 3, blank, 1, 7, blank, 8, 5, blank. Row 6: blank, blank, 4, 6, blank, 9, 7, blank, blank. Row 7: 7, blank, blank, blank, 6, blank, 1, gold, 2. Row 8: 8, blank, 9, blank, blank, 3, blank, 7, blank. Row 9: 3, blank, 2, 5, 4, blank, blank, 8, blank.",
+  "instruction": "Enter the digits in the three gold squares, from top to bottom.",
+  "answerHash": "d6f0c71ef0c88e45e4b3a2118fcb83b0def392d759c901e9d755d0e879028727"
+}

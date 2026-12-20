@@ -1,0 +1,14 @@
+{
+  "destination": {
+    "latitude": 46.32346739186354,
+    "longitude": -79.43645184526375
+  },
+  "toleranceMeters": 1000,
+  "mapsUrl": "https://www.google.com/maps/@?api=1&map_action=map&center=0%2C0&zoom=0",
+  "hints": [
+    "I’d happily travel thousands of kilometres to get there.",
+    "It has very little to do with the place itself.",
+    "Someone I’m a little obsessed with lives there.",
+    "If you moved tomorrow, my favourite place would change too."
+  ]
+}

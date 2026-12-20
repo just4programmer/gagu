@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09101a">
+  <title>The Lost Treasure</title>
+  <link rel="stylesheet" href="./src/styles/game.css">
+    <link rel="stylesheet" href="./src/styles/landfall.css">
+  <link rel="stylesheet" href="./src/styles/island.css">
+    <link rel="stylesheet" href="./src/styles/mountain.css">
+  <link rel="stylesheet" href="./src/styles/navigation.css">
+  <link rel="stylesheet" href="./src/styles/letter.css">
+  <link rel="stylesheet" href="./src/styles/gate.css">
+  <link rel="stylesheet" href="./src/styles/treasure.css">
+  <script type="module" src="./src/scripts/game.js"></script>
+</head>
+
+<body>
+  <main class="scene" aria-label="The Lost Treasure">
+    <div class="stage" id="stage"></div>
+    <header>
+      <div class="signature">
+        <span class="compass" aria-hidden="true"><i></i><i></i></span>
+        The Lost Treasure
+      </div>
+      <button id="fullscreen" aria-label="Enter fullscreen" hidden>
+        <span aria-hidden="true"></span>
+      </button>
+    </header>
+    <aside class="collection" aria-label="Gift collection" hidden>
+      <button id="collection-toggle" type="button" aria-expanded="false" aria-controls="collected">
+        Collection <span id="collection-count"></span>
+      </button>
+      <ul id="collected" hidden></ul>
+    </aside>
+    <div id="treasure-status" class="sr-only" role="status"></div>
+    <div class="story" id="story" hidden>
+      <div class="passage">
+        <div class="narration">
+          <div id="narration" aria-hidden="true"></div>
+          <button id="finish" aria-label="Show full message" hidden></button>
+        </div>
+        <div class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <nav aria-label="Scenes">
+        <button class="travel" id="previous" hidden>
+          <span class="arrow" aria-hidden="true"></span>Previous
+        </button>
+        <button class="travel" id="solve" aria-haspopup="dialog" hidden>Solve the Sudoku</button>
+        <button class="travel" id="next" hidden disabled>
+          <span id="next-label">Next</span><span class="arrow" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </div>
+    <div id="error" role="alert" hidden>
+      <p>This scene couldn’t load.</p>
+      <button class="travel" id="retry">Try again</button>
+    </div>
+    <noscript>Enable JavaScript to begin the treasure hunt.</noscript>
+  </main>
+  <template id="cabin-objects">
+    <button class="laptop" type="button" aria-label="Open the laptop" aria-haspopup="dialog"></button>
+    <svg class="course" viewBox="0 0 1672 941" aria-hidden="true" hidden>
+      <circle cx="588" cy="700" r="7" />
+      <path d="M602 700 C684 705 700 629 761 654 S840 718 934 643" stroke-dasharray="5 12" />
+      <path d="M933 621 L958 644 M957 619 L932 648" />
+    </svg>
+  </template>
+  <dialog id="navigation" aria-labelledby="route-title" aria-describedby="route-message">
+    <form id="route">
+      <button type="button" id="close-route" aria-label="Close laptop">×</button>
+      <div>
+        <div class="chart-ornament" aria-hidden="true">
+          <span class="compass"><i></i><i></i></span>
+        </div>
+        <h2 id="route-title" tabindex="-1" autofocus>Find my favourite place</h2>
+        <p id="route-message">Babe, I locked the route to the island with the coordinates of my favourite place.
+          You’ve heard me say “I love it here” and “I wanna go there” about a hundred different places.
+          So… which one’s my favourite? 😁</p>
+        <a id="open-maps" target="_blank" rel="noopener noreferrer">Open Google Maps <span
+            aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <label for="coordinates">Paste the coordinates here</label>
+        <input id="coordinates" type="text" placeholder="Latitude, longitude" autocomplete="off" spellcheck="false"
+          autocapitalize="off" aria-describedby="route-feedback">
+        <p id="route-feedback" role="status"></p>
+        <button class="travel" type="submit">Unlock the route <span class="arrow" aria-hidden="true"></span></button>
+        <button id="route-hint" type="button">Need a hint?</button>
+        <p id="route-clue" aria-live="polite"></p>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="letter" aria-label="Your letter">
+    <div class="scroll">
+      <div class="paper">
+        <div class="reading" tabindex="0" autofocus role="region" aria-label="Letter text">
+          <article></article>
+          <div class="letter-error" role="alert" hidden>
+            <p>The letter couldn’t load.</p>
+            <button type="button">Try again</button>
+          </div>
+        </div>
+        <button class="fold" type="button">Fold the letter</button>
+      </div>
+      <div class="curl top"></div>
+      <div class="curl bottom"></div>
+    </div>
+  </dialog>
+  <dialog id="gift-note" class="treasure-dialog" aria-labelledby="gift-title">
+    <section>
+      <h2 id="gift-title" tabindex="-1" autofocus></h2>
+      <p id="gift-message"></p>
+      <img id="gift-image" alt="" hidden>
+      <ul id="gift-options" hidden></ul>
+      <button id="fold-gift" type="button">Fold the note</button>
+    </section>
+  </dialog>
+  <dialog id="gift-shelf" class="treasure-dialog" aria-labelledby="shelf-title">
+    <section>
+      <h2 id="shelf-title" tabindex="-1" autofocus></h2>
+      <ul id="shelf-parcels"></ul>
+      <button id="leave-shelf" type="button">Back to the room</button>
+    </section>
+  </dialog>
+  <dialog id="puzzle" aria-labelledby="puzzle-title">
+    <form id="lock" novalidate>
+      <img id="grid" alt="">
+      <div class="combination">
+        <h2 id="puzzle-title" tabindex="-1" autofocus>The Rune Gate</h2>
+        <label for="digits" id="instruction"></label>
+        <input id="digits" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{3}"
+          aria-describedby="feedback" required>
+        <div id="feedback" role="status"></div>
+        <button class="travel" type="submit">Check the code</button>
+      </div>
+      <button id="close-puzzle" type="button" aria-label="Close puzzle">×</button>
+    </form>
+  </dialog>
+</body>
+
+</html>

@@ -1,0 +1,457 @@
+.scene[data-scene="cave"] .stage {
+  width: 100%;
+  height: 100%;
+  mask-image: none;
+}
+
+.scene[data-scene="cave"]::before {
+  background: linear-gradient(#100c0780, transparent 13%),
+    linear-gradient(to top, var(--night) 4%, #0b101be8 13%, #0b101b50 31%, transparent 49%);
+}
+
+.frame[data-scene="cave"] {
+  overflow: clip;
+  background: var(--night);
+}
+
+.cave-view {
+  position: absolute;
+  inset: 0 0 auto;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  mask-image: linear-gradient(black 81%, transparent);
+}
+
+.cave-view:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.cave-painting {
+  position: relative;
+  width: max(100%, 128svh);
+  aspect-ratio: 1672 / 941;
+  overflow: clip;
+}
+
+.cave-painting > img {
+  object-position: center;
+}
+
+.cave-painting .parcel {
+  display: grid;
+  position: absolute;
+  transform: translate(-50%, -92%);
+  width: 6.2%;
+  min-width: 46px;
+  aspect-ratio: 1;
+  place-items: center;
+  isolation: isolate;
+  border-radius: 0.35rem;
+}
+
+.parcel img {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(2px 6px 3px #200e02c9);
+  transition: filter 240ms, scale 240ms;
+}
+
+.parcel:hover img, .parcel:focus-visible img {
+  filter: brightness(1.19) drop-shadow(0 0 11px #ffcb71a9);
+  scale: 1.08;
+}
+
+.parcel::after {
+  content: "";
+  position: absolute;
+  top: 27%;
+  right: 15%;
+  width: clamp(13px, 2vw, 26px);
+  aspect-ratio: 1;
+  background: #fff3c3;
+  clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .parcel::after {
+    animation: glint 6s ease-in-out 0.6s infinite both;
+  }
+
+  .parcel:nth-of-type(even)::after {
+    animation-delay: 1.7s;
+  }
+}
+
+.parcel:is(:hover, :focus-visible)::after {
+  animation: none;
+}
+
+.cave-painting .extra-shelf {
+  width: auto;
+  max-width: 8rem;
+  min-height: 44px;
+  aspect-ratio: auto;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #b88d4b;
+  background: #2f1d12f5;
+  color: #ffe6ac;
+  line-height: 1.1;
+  font-size: 0.85rem;
+}
+
+.extra-shelf:hover, .extra-shelf:focus-visible {
+  background: #604121;
+}
+
+.pan-cave {
+  position: absolute;
+  top: clamp(7rem, 24svh, 16rem);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #1e130deb;
+  border: 1px solid #d7b36c;
+  border-radius: 50%;
+  color: var(--ivory);
+  font: 2.1rem/1 Georgia, serif;
+}
+
+.pan-cave[aria-disabled="true"] {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.pan-cave[data-direction="left"] {
+  left: max(0.5rem, env(safe-area-inset-left));
+}
+
+.pan-cave[data-direction="right"] {
+  right: max(0.5rem, env(safe-area-inset-right));
+}
+
+.scene[data-scene="cave"] .passage {
+  width: min(36rem, 100% - 15rem);
+}
+
+.scene[data-scene="cave"] .narration {
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+}
+
+.collection {
+  --collection-ink: #ffe7b1;
+  position: absolute;
+  inset: max(5.7rem, 10svh) max(var(--gutter), env(safe-area-inset-right)) auto auto;
+  z-index: 1;
+  max-width: min(15rem, 62vw);
+  color: var(--collection-ink);
+  text-align: right;
+}
+
+#collection-toggle, #collected {
+  border: 1px solid #c69c5e;
+  background: #1d150ef7;
+  box-shadow: inset 0 0 0 3px #100c09, inset 0 0 0 4px #ca9f5c45, 0 4px 18px #03030280;
+}
+
+#collection-toggle {
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  letter-spacing: 0.045em;
+}
+
+#collection-count {
+  margin-left: 0.45rem;
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+#collected {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0.4rem;
+  overflow-y: auto;
+  max-height: min(41svh, 20rem);
+  text-align: left;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+#collected button {
+  display: flex;
+  width: 100%;
+  gap: 0.55rem;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.3rem 0.55rem;
+  text-align: left;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+#collection-toggle[aria-disabled="true"] {
+  cursor: default;
+}
+
+#collected button:hover, #collection-toggle:not([aria-disabled="true"]):hover {
+  background: #52361e;
+}
+
+#collected img {
+  width: 1.75rem;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.flying-parcel {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.cave-painting .last-parcel {
+  width: 7%;
+  z-index: 1;
+}
+
+.last-parcel span {
+  position: absolute;
+  top: 102%;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #dcb16c;
+  background: #271811f5;
+  color: #fff0c9;
+  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  white-space: nowrap;
+}
+
+.last-parcel:focus-visible, .treasure-dialog a:focus-visible {
+  outline: 2px solid #ffdf99;
+  outline-offset: 4px;
+}
+
+.all-found .cave-painting::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 56% 41%, #ffdc7345, transparent 22%),
+    radial-gradient(ellipse at 56% 42%, transparent 26%, #0b08049c 90%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-gift .cave-painting::after {
+    animation: pedestal-light 1800ms both;
+  }
+
+  .reveal-gift .last-parcel {
+    animation: last-gift 1200ms 450ms both;
+  }
+}
+
+@keyframes pedestal-light {
+  from { opacity: 0; }
+}
+
+@keyframes last-gift {
+  from { opacity: 0; scale: 0.92; filter: brightness(1.7); }
+}
+
+.treasure-dialog {
+  --note-ink: #432817;
+  width: min(35rem, 91vw);
+  box-sizing: border-box;
+  max-height: min(90dvh, 49rem);
+  border: 1px solid #a26734;
+  border-radius: 3px;
+  padding: 0;
+  background:
+    repeating-linear-gradient(104deg, #bc87431a 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse, #fff0c8 40%, #e1b579 100%);
+  color: var(--note-ink);
+  box-shadow: inset 0 0 0 5px #c9975b, inset 0 0 0 7px #86562d88, 0 16px 60px #000a;
+  color-scheme: light;
+  overscroll-behavior: contain;
+}
+
+.treasure-dialog::backdrop {
+  background: #100a07bf;
+  backdrop-filter: blur(4px);
+}
+
+.treasure-dialog section {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.35rem, 5vw, 2.65rem);
+}
+
+.treasure-dialog h2 {
+  margin: 0;
+  border-bottom: 1px solid #a26d3e7f;
+  padding: 0 0 0.65rem;
+  color: #632c19;
+  text-align: center;
+  font-weight: normal;
+  font-size: clamp(1.6rem, 5vw, 2.45rem);
+}
+
+.treasure-dialog h2:focus {
+  outline: none;
+}
+
+#gift-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.06rem, 2vw, 1.22rem);
+  line-height: 1.55;
+}
+
+#gift-image {
+  width: 100%;
+  max-height: 15rem;
+  object-fit: contain;
+}
+
+#gift-options, #shelf-parcels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+#gift-options a {
+  display: flex;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  border: 1px solid #9864378c;
+  color: #5e2d19;
+  text-decoration: none;
+}
+
+#gift-options a::after {
+  content: "↗";
+  margin-left: auto;
+}
+
+#gift-options img {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+}
+
+#gift-options a:hover, #gift-options a:focus-visible {
+  background-color: #9d561b24;
+  text-decoration: underline;
+}
+
+.treasure-dialog button:not([aria-haspopup]) {
+  min-height: 44px;
+  justify-self: center;
+  padding: 0 0.5rem;
+  font-weight: bold;
+  font-size: 0.86rem;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.treasure-dialog button:not([aria-haspopup]):hover {
+  text-decoration: underline;
+}
+
+.treasure-dialog :is(button, a):focus-visible {
+  outline-color: #702e19;
+}
+
+#shelf-parcels {
+  grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
+}
+
+#shelf-parcels button {
+  width: 100%;
+  background: #934d1c16;
+  border: 1px solid #824a2a87;
+}
+
+#shelf-parcels img {
+  display: block;
+  margin-inline: auto;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+}
+
+body:has(.treasure-dialog[open]) {
+  overflow: hidden;
+}
+
+@media (orientation: portrait), (max-width: 63.999rem) {
+  .scene[data-scene="cave"] .passage {
+    width: min(36rem, 100%);
+  }
+
+  .scene[data-scene="cave"] .story {
+    padding-top: clamp(16rem, 48svh, 33rem);
+  }
+
+  .scene[data-scene="cave"]::before {
+    background: linear-gradient(#100c0777, transparent 16%);
+  }
+
+  .collection {
+    inset-block-start: max(4.6rem, 9svh);
+  }
+}
+
+@media (orientation: portrait) and (max-height: 45rem) {
+  .scene[data-scene="cave"] .story {
+    padding-top: 37svh;
+  }
+
+  .scene[data-scene="cave"] .narration {
+    font-size: 0.95rem;
+  }
+
+  #collection-toggle {
+    font-size: 0.83rem;
+    padding-inline: 0.55rem;
+  }
+}
+
+@media (max-height: 34rem) and (orientation: landscape),
+  (max-height: 42rem) and (max-width: 63.999rem) and (orientation: landscape) {
+  .scene[data-scene="cave"] .story {
+    display: block;
+    flex: none;
+    padding-top: 6.2rem;
+  }
+
+  .scene[data-scene="cave"] .passage {
+    margin-inline: auto;
+  }
+
+  .scene[data-scene="cave"] .narration {
+    font-size: 0.92rem;
+  }
+
+  .scene[data-scene="cave"]::before {
+    background: linear-gradient(to top, var(--night) 1%, #0b101bc9 32%, transparent 61%),
+      linear-gradient(#100c0777, transparent 17%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parcel img {
+    transition: none;
+  }
+}

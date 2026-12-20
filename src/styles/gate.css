@@ -1,0 +1,382 @@
+.frame[data-scene="gate"] {
+  --anchor: 50.6%;
+  --height-anchor: 48%;
+  container-type: size;
+  overflow: clip;
+  background: #081210;
+}
+
+.frame[data-scene="gate"] .painting {
+  width: clamp(177.69cqh, 100cqw, 195cqh);
+}
+
+@container (aspect-ratio > 195/100) {
+  .frame[data-scene="gate"] .painting {
+    mask-image: linear-gradient(to right, transparent, black 14% 86%, transparent);
+  }
+}
+
+/* These bounds follow the inside edges of the painted stone lintel. */
+.doorway {
+  position: absolute;
+  left: 33.8%;
+  top: 25.2%;
+  width: 33.4%;
+  height: 47.6%;
+  overflow: hidden;
+  clip-path: polygon(0 24%, 10% 12%, 23% 6%, 27% 0, 91% 0, 95% 16%, 100% 25%,
+    100% 82%, 95% 91%, 87% 100%, 8% 100%, 2% 92%, 0 78%);
+}
+
+.doorway::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 2cqh #080701ab;
+  pointer-events: none;
+}
+
+.doorway > img {
+  object-position: center;
+}
+
+.slab {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-size: 299.4% 210.08%;
+  background-position: 50.75% 48.09%;
+}
+
+.inlay {
+  width: 59%;
+  aspect-ratio: 1;
+  position: relative;
+  cursor: zoom-in;
+  box-shadow: 0 2px 8px #031816, 0 0 18px #53ffe53b;
+  outline: 1px solid #c4b98b;
+  outline-offset: 3px;
+}
+
+.inlay:is(:hover, :focus-visible) {
+  box-shadow: 0 0 26px #78ffe8aa;
+  outline-color: #fff7c9;
+  filter: brightness(1.15);
+}
+
+.inlay img {
+  object-fit: contain;
+  background: #102527;
+}
+
+.scene[data-scene="gate"]::before {
+  background: linear-gradient(#060d1980, transparent 18%),
+    linear-gradient(to top, var(--night), #06101bf2 10%, #06101b85 24%, transparent 32%);
+}
+
+.scene[data-scene="gate"] .passage {
+  width: min(44rem, 100% - 28rem);
+}
+
+.scene[data-scene="gate"] .narration {
+  font-size: clamp(1.05rem, min(1.45vw, 2.5vh), 1.35rem);
+}
+
+.scene[data-scene="gate"] nav {
+  gap: 0.5rem;
+}
+
+.scene[data-scene="gate"] #previous {
+  flex-shrink: 0;
+}
+
+.frame[data-scene="cave"] {
+  --focus: 51% 52%;
+}
+
+#solve {
+  margin-left: auto;
+  padding-inline: 1rem;
+  letter-spacing: 0.09em;
+}
+
+/* Light travels from the left rune to the star and then the right rune. */
+.frame.unlocked .painting::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 26% 49%, #a8fff5, transparent 8%),
+    radial-gradient(circle at 50.7% 12%, #a8fff5, transparent 9%),
+    radial-gradient(circle at 75% 49%, #a8fff5, transparent 8%);
+  mix-blend-mode: screen;
+  opacity: 0.35;
+}
+
+.ready-to-open .slab {
+  box-shadow: inset 0 -0.35cqh 2cqh #ffca6370;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story.opening {
+    opacity: 0;
+    transition: opacity 420ms;
+  }
+
+  .unlocked:has(.slab) .painting::after {
+    animation: illuminate 1.5s both;
+  }
+
+  .unlocked .slab {
+    animation: seep 1s 550ms both;
+  }
+
+}
+
+@keyframes illuminate {
+  0% { clip-path: inset(0 90% 0 0); opacity: 0; }
+  22% { clip-path: inset(0 60% 0 0); opacity: 0.95; }
+  46% { clip-path: inset(0 37% 0 0); opacity: 0.95; }
+  70% { clip-path: inset(0); opacity: 0.95; }
+}
+
+@keyframes seep {
+  from { box-shadow: inset 0 0 0 transparent; }
+  to { box-shadow: inset 0 -1cqh 5cqh #ffca63, 0 0 5cqh #ffe8a2; }
+}
+
+#puzzle {
+  width: min(62rem, 94vw);
+  max-width: none;
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  margin: auto;
+  border: 1px solid #c9b485;
+  padding: 0;
+  background: radial-gradient(ellipse at top left, #203f3e, #0b1d22 68%);
+  color: var(--ivory);
+  box-shadow: inset 0 0 0 5px #0d1a1d, inset 0 0 0 6px #ac9a6d77, 0 16px 55px #0009;
+}
+
+#puzzle::backdrop {
+  background: #02070ad9;
+  backdrop-filter: blur(3px);
+}
+
+#lock {
+  padding: clamp(1.25rem, 3vw, 2.4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+#close-puzzle {
+  position: absolute;
+  right: 0.35rem;
+  top: 0.35rem;
+  width: 44px;
+  height: 44px;
+  font: 1.9rem/1 Georgia, serif;
+  color: var(--gold);
+}
+
+#grid {
+  width: min(54%, 78dvh);
+  aspect-ratio: 1;
+  object-fit: contain;
+  box-shadow: 0 3px 18px #0005;
+}
+
+.combination {
+  text-align: center;
+  max-width: 20rem;
+  flex: 1;
+}
+
+#puzzle-title {
+  font-weight: normal;
+  font-size: clamp(1.65rem, 3.1vw, 2.6rem);
+  margin: 0 0 0.55em;
+  outline: none;
+}
+
+#instruction, #feedback {
+  display: block;
+  text-wrap: balance;
+  line-height: 1.4;
+}
+
+#instruction {
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+}
+
+#digits {
+  display: block;
+  margin: 1.25rem auto 0;
+  box-sizing: border-box;
+  width: 10rem;
+  min-height: 44px;
+  padding: 0.4rem 0 0.4rem 0.8rem;
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  font: 2rem/1.1 Georgia, serif;
+  letter-spacing: 0.8rem;
+  text-align: center;
+  background: #071418;
+  color: var(--ivory);
+}
+
+#digits:focus {
+  outline: 2px solid #86e1d3;
+  outline-offset: 3px;
+}
+
+#feedback {
+  display: grid;
+  align-items: center;
+  min-height: 3.6em;
+  color: #ffca9c;
+}
+
+.combination .travel {
+  margin: auto;
+}
+
+@media (max-width: 63.999rem), (max-height: 43rem) {
+  .scene[data-scene="gate"] .passage {
+    width: min(44rem, 100%);
+  }
+
+  .scene[data-scene="gate"] nav {
+    position: static;
+    margin-top: 0.85rem;
+  }
+
+  .scene[data-scene="gate"] .travel {
+    min-width: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    padding-inline: 0.8rem;
+  }
+
+  .scene[data-scene="gate"]::before {
+    background: linear-gradient(#060d1970, transparent 18%),
+      linear-gradient(to top, var(--night) 10%, #06101bd1 24%, transparent 45%);
+  }
+}
+
+@media (orientation: landscape) and (min-height: 43.01rem) and (max-width: 63.999rem) {
+  .scene[data-scene="gate"] .stage {
+    height: 90%;
+    mask-image: linear-gradient(black 78%, transparent);
+  }
+}
+
+@media (orientation: portrait) {
+  .scene[data-scene="gate"] .stage {
+    height: min(72%, 152vw);
+    mask-image: linear-gradient(black 75%, transparent);
+  }
+
+  .scene[data-scene="gate"] .story {
+    padding-top: 36svh;
+  }
+}
+
+@media (max-width: 23rem) {
+  .scene[data-scene="gate"] .travel {
+    padding-inline: 0.5rem;
+    letter-spacing: 0.025em;
+  }
+
+  .scene[data-scene="gate"] .narration {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-height: 43rem) and (orientation: landscape) {
+  .scene[data-scene="gate"] .stage {
+    width: 52%;
+    mask-image: linear-gradient(to right, black 78%, transparent);
+  }
+
+  .scene[data-scene="gate"] .story {
+    padding-top: 0;
+    flex: 1;
+    display: grid;
+    align-items: center;
+    grid-template-rows: 1fr auto;
+  }
+
+  .scene[data-scene="gate"] .passage {
+    width: 50%;
+    margin-right: 0;
+  }
+
+  .scene[data-scene="gate"]::before {
+    background: linear-gradient(to right, transparent 37%, var(--night) 56%);
+  }
+
+  .scene[data-scene="gate"] .narration {
+    font-size: 1rem;
+  }
+
+  .scene[data-scene="gate"] nav {
+    width: max(50%, 19rem);
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 45rem) and (orientation: portrait) {
+  #lock {
+    flex-direction: column;
+    padding: 2.8rem 0.85rem 1rem;
+    gap: 0.85rem;
+  }
+
+  #grid {
+    width: min(100%, 94dvh - 18rem);
+    min-width: 13rem;
+  }
+
+  #puzzle-title {
+    position: absolute;
+    top: 0.7rem;
+    left: 0;
+    right: 0;
+    font-size: 1.35rem;
+    pointer-events: none;
+  }
+}
+
+@media (max-height: 32rem) {
+  #lock {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  #grid {
+    width: min(45%, 80dvh);
+  }
+
+  #puzzle-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+  }
+}
+
+@media (max-width: 45rem), (max-height: 32rem) {
+  #digits {
+    font-size: 1.5rem;
+    margin-top: 0.7rem;
+  }
+
+  #feedback {
+    font-size: 0.88rem;
+    min-height: 3.1em;
+  }
+}

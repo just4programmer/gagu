@@ -1,0 +1,78 @@
+.frame[data-scene="mountain"] {
+  /* Place the star on the rock directly above the cave mouth. */
+  --entrance-x: 49%;
+  --entrance-y: 44%;
+  --anchor: var(--entrance-x);
+  --height-anchor: var(--entrance-y);
+  container-type: size;
+  overflow: clip;
+}
+
+.frame[data-scene="mountain"] .painting {
+  transform-origin: var(--entrance-x) var(--entrance-y);
+}
+
+.mountain {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle at var(--entrance-x) var(--entrance-y), #77f9e694, transparent 2.4rem);
+  clip-path: polygon(16% 62%, 23% 52%, 26% 43%, 29% 41%, 31% 37%, 33% 38%,
+    36% 25%, 37% 26%, 38% 23%, 39.5% 23%, 40.5% 18%, 42% 14.5%, 43% 14.5%,
+    44.5% 12.5%, 46% 13%, 47% 15%, 48.5% 15%, 49.5% 17%, 51% 17%, 52% 18.5%,
+    53.5% 22%, 55.5% 22.5%, 56% 25%, 57.5% 25%, 59% 27.5%, 60% 27%,
+    63% 30%, 64% 33%, 66% 34%, 67% 32%, 69% 33%, 70% 36%, 74% 39%,
+    75% 42%, 80% 48%, 83% 62%, 66% 65%, 48% 65%, 30% 64%);
+}
+
+.mountain::before, .mountain::after {
+  content: "";
+  position: absolute;
+  left: var(--entrance-x);
+  top: var(--entrance-y);
+  translate: -50% -50%;
+  aspect-ratio: 1;
+}
+
+.mountain::before {
+  width: clamp(44px, 4.5vw, 64px);
+  border: 1px solid #93ffeace;
+  border-radius: 50%;
+  box-shadow: 0 0 16px #76ffe980, inset 0 0 9px #76ffe959;
+  opacity: 0;
+}
+
+.mountain::after {
+  width: clamp(26px, 3vw, 44px);
+  background: #e0fff9;
+  clip-path: polygon(50% 0, 56% 41%, 100% 50%, 56% 57%, 50% 100%, 44% 57%, 0 50%, 44% 41%);
+}
+
+.mountain:is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+
+.mountain:focus-visible::before {
+  outline: 2px solid var(--ivory);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mountain::before {
+    transition: opacity 200ms ease;
+  }
+
+  .mountain::after {
+    animation: entrance-glimmer 3.2s ease-in-out infinite;
+  }
+
+  .mountain:is(:hover, :focus-visible)::after {
+    animation: none;
+  }
+}
+
+@keyframes entrance-glimmer {
+  0%, 100% { opacity: 0.8; scale: 0.84; }
+  50% { opacity: 1; scale: 1.12; }
+}

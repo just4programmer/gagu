@@ -1,0 +1,29 @@
+{
+  "gifts": [
+    {
+      "id": "bookshop-card",
+      "title": "A Bookshop Gift Card",
+      "message": "For an afternoon with nowhere else to be. Take your time in the bookshop, and pick the story you keep thinking about after you’ve put it back on the shelf.",
+      "options": []
+    },
+    {
+      "id": "purse",
+      "title": "A Purse for the Road",
+      "message": "Something to take on your next adventure. I left a couple of choices tucked into this note so you can pick the one that feels like yours.",
+      "options": [
+        { "label": "Chestnut leather", "url": "https://example.com/?choice=chestnut" },
+        { "label": "Black with a gold clasp", "url": "https://example.com/?choice=black" }
+      ]
+    },
+    {
+      "id": "cafe-card",
+      "title": "Coffee and Something Sweet",
+      "message": "For the next time you find a quiet table by a window. Order the thing you came for, and something sweet for the walk home.",
+      "options": []
+    }
+  ],
+  "finalGift": {
+    "label": "Open the last gift",
+    "url": "https://example.com/"
+  }
+}

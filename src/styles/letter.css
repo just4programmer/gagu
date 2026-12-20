@@ -1,0 +1,197 @@
+body:has(#letter[open]) {
+  overflow: hidden;
+}
+
+#letter {
+  --ink: #482710;
+  --hand: "Snell Roundhand", "Apple Chancery", "Segoe Script", "Brush Script MT", cursive;
+  --roll: clamp(1.4rem, 4vh, 2.4rem);
+  border: none;
+  padding: 0;
+  margin: auto;
+  width: min(43rem, 89vw);
+  height: min(51rem, 88dvh);
+  max-height: none;
+  color-scheme: light;
+  color: var(--ink);
+  background: transparent;
+  overflow: visible;
+}
+
+#letter::backdrop {
+  background: rgb(9 12 18 / 69%);
+  backdrop-filter: blur(4px);
+}
+
+.scroll {
+  position: relative;
+  height: 100%;
+  filter: drop-shadow(0 18px 30px #080501b0);
+}
+
+.paper {
+  position: absolute;
+  inset: calc(var(--roll) / 2) 2.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: var(--roll) 0 calc(var(--roll) * 0.85);
+  background:
+    radial-gradient(ellipse at 13% 72%, #924a0c25, transparent 14%),
+    radial-gradient(ellipse at 88% 35%, #8241031c, transparent 23%),
+    radial-gradient(ellipse at 7% 10%, #8c410c3b, transparent 21%),
+    repeating-linear-gradient(97deg, #985b2210 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(23deg, transparent 0 3px, #9959190b 3px 4px),
+    radial-gradient(ellipse, #ffefc5, #edd09a 76%, #c48a4b);
+  box-shadow: inset 0 0 8px #713805cf, inset 0 0 44px #81390277;
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0 3%;
+  border-inline: 4px double #88541b66;
+  pointer-events: none;
+}
+
+.curl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--roll);
+  border-radius: 1% / 50%;
+  background:
+    linear-gradient(90deg, #6c3206, #b87530 1%, transparent 5%, transparent 94%, #a75a1188 99%, #632e04),
+    linear-gradient(#91501e, #e0ac60 11%, #ffe5a8 34%, #e6b576 58%, #ad6827 88%, #61310a);
+  box-shadow: 0 4px 8px #35190166;
+}
+
+.curl::before, .curl::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -0.25rem;
+  width: calc(var(--roll) * 0.38);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #421d08 15%, #a76325 39%, #613310 44%, #f1c689 63%, #6b380b 72%);
+}
+
+.curl::after {
+  left: auto;
+  right: -0.25rem;
+}
+
+.bottom {
+  bottom: 0;
+  box-shadow: 0 -4px 9px #51270050;
+}
+
+.reading {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  margin: 0 4%;
+  padding: 0 6% 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: #89541f9c transparent;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.reading.more {
+  mask-image: linear-gradient(black calc(100% - 2.6rem), transparent);
+}
+
+.reading:focus {
+  outline: none;
+}
+
+article {
+  white-space: pre-line;
+}
+
+article h2, article p:last-child:has(em:only-of-type), article p:last-child:has(em + em) {
+  font: italic 1.55em/1.4 var(--hand);
+  color: #6f2714;
+}
+
+article h2 {
+  margin: 0.5rem 0 1.1rem;
+  font-size: 1.85em;
+}
+
+article p + p {
+  margin-top: 0.9em;
+}
+
+article p:last-child:has(em) {
+  text-align: right;
+}
+
+#letter button {
+  min-height: 44px;
+  color: #702915;
+  letter-spacing: 0.1em;
+  font-size: 0.86rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#letter button:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  outline-color: var(--ink);
+}
+
+.fold {
+  margin: 0.6rem auto 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.fold::before, .fold::after {
+  content: "✦";
+  font-size: 1rem;
+  color: #9a602c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #letter[open]::backdrop {
+    animation: dim 480ms ease-out;
+  }
+
+  #letter[open] .scroll {
+    animation: lift 550ms cubic-bezier(0.2, 0.7, 0.4, 1) both;
+  }
+
+  #letter[open] .paper {
+    animation: unroll 950ms 480ms ease-in-out both;
+  }
+
+  #letter[open] .bottom {
+    animation: lower 950ms 480ms ease-in-out both;
+  }
+}
+
+@keyframes dim {
+  from { opacity: 0; }
+}
+
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) rotate(-12deg) scale(0.15) translateY(46%);
+  }
+}
+
+@keyframes unroll {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes lower {
+  from { bottom: calc(100% - var(--roll)); }
+}

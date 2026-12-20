@@ -1,0 +1,139 @@
+/* The transparent scene shading and narration margins leave the artwork clickable. */
+.scene::before, .story {
+  pointer-events: none;
+}
+
+.story button {
+  pointer-events: auto;
+}
+
+.frame[data-scene="bottle"] {
+  container-type: size;
+  overflow: clip;
+}
+
+.painting {
+  position: absolute;
+  width: max(100cqw, 177.69cqh);
+  aspect-ratio: 1672 / 941;
+  left: var(--anchor, 49%);
+  top: var(--height-anchor, 46%);
+  translate: calc(-1 * var(--anchor, 49%)) calc(-1 * var(--height-anchor, 46%));
+  transform-origin: 49% 52%;
+}
+
+.frame[data-scene="bottle"] {
+  --anchor: 68%;
+  --height-anchor: 85%;
+}
+
+.bottle {
+  position: absolute;
+  left: 68%;
+  top: 79%;
+  width: clamp(7rem, 13%, 17rem);
+  aspect-ratio: 2;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  filter: drop-shadow(3px 5px 3px #622e1085);
+  transition: filter 250ms;
+}
+
+.bottle::before {
+  content: "";
+  position: absolute;
+  inset: 64% -7% 8% 22%;
+  background: radial-gradient(ellipse, #613612bf, transparent 70%);
+  transform: rotate(-3deg);
+}
+
+.bottle img {
+  clip-path: polygon(0 0, 100% 0, 100% 73%, 85% 72%, 82% 74%, 76% 73%, 60% 78%, 56% 77%, 50% 80%, 39% 80%, 30% 82%, 0 84%);
+}
+
+.bottle:is(:hover, :focus-visible) {
+  filter: brightness(1.12) drop-shadow(0 0 5px #fff5ad) drop-shadow(0 0 16px #ffac29);
+}
+
+.bottle::after {
+  content: "";
+  position: absolute;
+  width: clamp(22px, 2.4vw, 42px);
+  aspect-ratio: 1;
+  left: 37%;
+  top: 34%;
+  background: white;
+  clip-path: polygon(50% 0, 56% 41%, 100% 50%, 56% 57%, 50% 100%, 44% 57%, 0 50%, 44% 41%);
+  translate: -50% -50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bottle::after {
+    animation: glint 5s ease-in-out 1s infinite both;
+  }
+
+  .bottle:is(:hover, :focus-visible)::after {
+    animation: none;
+  }
+}
+
+@keyframes glint {
+  0%, 32%, 100% { scale: 0; opacity: 0; }
+  14% { scale: 1.2; opacity: 1; }
+}
+
+/* Leave the sunlit sand to the right of the text unobscured. */
+@media (min-width: 64rem) and (orientation: landscape) and (min-height: 34.01rem) {
+  .scene[data-scene="bottle"] .passage {
+    margin-left: 0;
+    width: 54%;
+  }
+
+  .scene[data-scene="bottle"] nav {
+    position: static;
+    margin-top: 1.25rem;
+  }
+
+  .scene[data-scene="bottle"]::before {
+    background: linear-gradient(#070e1980, transparent 18%),
+      radial-gradient(ellipse 74% 58% at 12% 101%, #050c18 20%, #050c18b8 55%, transparent 85%),
+      linear-gradient(transparent 84%, #070e1999);
+  }
+}
+
+@media (max-width: 63.999rem) and (min-height: 42.01rem), (orientation: portrait) {
+  .scene[data-scene="bottle"] .stage {
+    height: 70%;
+    mask-image: linear-gradient(black 82%, transparent);
+  }
+
+  .scene[data-scene="bottle"]::before {
+    background: linear-gradient(#070e1980, transparent 20%);
+  }
+}
+
+@media (orientation: portrait) and (max-height: 45rem) {
+  .scene[data-scene="bottle"] .stage {
+    height: 60%;
+  }
+}
+
+@media (max-height: 34rem) and (orientation: landscape),
+  (max-height: 42rem) and (max-width: 63.999rem) and (orientation: landscape) {
+  .frame[data-scene="bottle"] {
+    --anchor: 83%;
+  }
+
+  .bottle {
+    left: 56%;
+    top: 81%;
+  }
+
+  .scene[data-scene="bottle"] nav {
+    width: max(56%, 17rem);
+    margin-left: auto;
+  }
+
+  .scene[data-scene="bottle"] .stage {
+    mask-image: linear-gradient(to right, black 53%, transparent);
+  }
+}
