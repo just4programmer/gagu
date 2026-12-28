@@ -7,7 +7,7 @@
         "src": "assets/gifts/walmart.png",
         "alt": "A blue $100 Walmart gift card with your name on it."
       },
-      "message": "For the next time you go in for one thing and come out with a whole cart. This trip’s on me, babe 😂",
+      "message": "Hi baby ❤️ I know how much you love the feeling of being treated to groceries by someone you love. So here’s a little something for next month, and from now on, groceries are always on me. ❤️",
       "options": []
     },
     {
@@ -17,7 +17,7 @@
         "src": "assets/gifts/amex.png",
         "alt": "A blue American Express Cobalt card with your name on it."
       },
-      "message": "Look whose name is on the card 👀 I’ve been waiting to show you this one.",
+      "message": "I’ve always told you that it’s our money, and we share the Amex card too, but somehow I feel you still hesitate a little while using it (not complaining, baby, just something I feel). So this is just a little gesture from my side in that direction. I never want you to feel like you have to ask me for money or think twice while using it just because “Vraj’s name is there on the card.” So this is completely yours, and as I’ve always said, everything in my life is ours. ❤️",
       "options": []
     },
     {
@@ -27,16 +27,9 @@
         "src": "assets/gifts/parcel.webp",
         "alt": "A little parcel tied with a red ribbon."
       },
-      "message": "Well, those new cards needed a home. And I wanted an excuse to get you a cute purse, hehe.",
+      "message": "I know you’ve been wanting a really nice purse, and I wanted to gift you one. But then I thought, why not pick one out together? That way, every time you carry it, you’ll carry a little memory of us too. ❤️",
       "options": [
-        {
-          "label": "Chestnut leather",
-          "url": "https://example.com/?choice=chestnut"
-        },
-        {
-          "label": "Black with a gold clasp",
-          "url": "https://example.com/?choice=black"
-        }
+        
       ]
     },
     {
@@ -46,7 +39,7 @@
         "src": "assets/gifts/visa.png",
         "alt": "A blue $500 Visa card for your shopping trip."
       },
-      "message": "You pick the outfits, I’ll carry the bags. Go shopping with this Visa, babe. I want a little fashion show afterwards ❤️",
+      "message": "I’ve always wanted to take you shopping when you come to India and give your wardrobe a complete makeover. You can buy absolutely anything you want, but that’s just my little idea behind this gift. And honestly, I’m just looking for more reasons to fall in love with you in different outfits. ❤️",
       "options": []
     }
   ],
